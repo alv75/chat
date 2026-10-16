@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF2F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121817" media="(prefers-color-scheme: dark)">
+<title>Claude chat</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Claude chat">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F0; --surface:#FFFFFF; --ink:#1C2826; --muted:#5C6B67; --line:#D5DEDA;
+  --hover:#E3EAE7; --accent:#2D6B5E; --accent-ink:#FFFFFF; --user:#DCE9E4; --code:#F3F6F5;
+  --danger:#A33A2C; --dangerbg:#F8E7E3; --warn:#8A5A12;
+  color-scheme:light;
+  font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121817; --surface:#1A2220; --ink:#E4EBE8; --muted:#94A49F; --line:#2B3633;
+    --hover:#24302D; --accent:#6CBFAA; --accent-ink:#0F1A17; --user:#22322E; --code:#151C1B;
+    --danger:#E8907F; --dangerbg:#3A2420; --warn:#E3B565;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grow{flex:1}
+
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);height:100vh;height:100dvh;padding-top:env(safe-area-inset-top,0px)}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--bg);border-right:1px solid var(--line)}
+.side-head{padding:14px}
+#chatList{flex:1;overflow-y:auto;padding:0 8px 8px}
+#chatList .none{color:var(--muted);padding:6px 10px;margin:0;font-size:15px}
+.chat{display:flex;align-items:center;border-radius:8px;margin-bottom:2px}
+.chat:hover{background:var(--hover)}
+.chat.on{background:var(--user)}
+.chat .open{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;text-align:left;background:none;border:0;padding:9px 4px 9px 10px;border-radius:8px;cursor:pointer}
+.chat .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat .tag{flex:none;font-size:12px;color:var(--muted)}
+.chat .del{opacity:0;width:32px;height:32px;border:0;background:none;color:var(--muted);border-radius:8px;cursor:pointer;display:grid;place-items:center;flex:none}
+.chat .del svg{width:17px;height:17px}
+.chat:hover .del,.chat.on .del,.chat .del:focus-visible{opacity:1}
+.chat .del:hover{color:var(--danger)}
+@media (hover:none){.chat .del{opacity:1}}
+.side-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.side-foot .links{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:12px}
+.link{background:none;border:0;padding:0;color:var(--ink);cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.link:disabled{color:var(--muted);text-decoration:none;cursor:default}
+
+main{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--surface)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line)}
+.pill{position:relative;display:inline-block;min-width:0}
+.pill select{appearance:none;-webkit-appearance:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 30px 6px 13px;font-weight:700;font-size:15px;max-width:42vw;cursor:pointer;text-overflow:ellipsis}
+.pill::after{content:"";position:absolute;right:13px;top:50%;width:6px;height:6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.pill select:disabled{opacity:.6;cursor:default}
+.pill.mode select{background:var(--user);border-color:transparent}
+.icon{display:inline-grid;place-items:center;width:38px;height:38px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--muted);flex:none}
+.icon:hover{background:var(--hover);color:var(--ink)}
+.icon svg{width:20px;height:20px}
+.only-mobile{display:none}
+
+.log{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.col{max-width:760px;margin:0 auto;padding:28px 20px 12px}
+.msg{margin:0 0 24px}
+.msg.user{display:flex;justify-content:flex-end}
+.bubble{background:var(--user);padding:10px 15px;border-radius:18px 18px 4px 18px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.md{overflow-wrap:anywhere}
+.md>:last-child{margin-bottom:0}
+.md p{margin:0 0 .85em}
+.md h2,.md h3,.md h4{line-height:1.25;margin:1.1em 0 .5em}
+.md h2{font-size:1.3em}.md h3{font-size:1.12em}.md h4{font-size:1em}
+.md>:first-child{margin-top:0}
+.md ul,.md ol{margin:0 0 .85em;padding-left:1.4em}
+.md li{margin:.2em 0}
+.md a{color:var(--accent)}
+.md hr{border:0;border-top:1px solid var(--line);margin:1.2em 0}
+.md blockquote{margin:0 0 .85em;padding-left:12px;border-left:3px solid var(--line);color:var(--muted)}
+.md code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);padding:.1em .35em;border-radius:5px}
+.codebox{position:relative;margin:0 0 .9em}
+.codebox pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:0;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.codebox pre code{background:none;padding:0;font-size:inherit}
+.codebox .copy{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:7px;padding:2px 9px;font-size:13px;cursor:pointer}
+.tbl{overflow-x:auto;margin:0 0 .9em}
+.tbl table{border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--code)}
+.status{color:var(--muted);font-size:14px;margin-top:8px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
+.meta button{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.meta .err{color:var(--danger)}
+.meta .warn{color:var(--warn)}
+.sources{margin-top:8px;font-size:14px}
+.sources summary{cursor:pointer;color:var(--muted)}
+.sources ol{margin:6px 0 0;padding-left:1.4em}
+.sources li{margin:3px 0}
+.sources a{color:var(--accent);overflow-wrap:anywhere}
+.typing i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+.empty{min-height:52vh;display:flex;flex-direction:column;justify-content:center;max-width:680px}
+.empty h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
+.empty p{color:var(--muted);margin:0 0 18px;max-width:50ch}
+.empty .btn{align-self:flex-start}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode-card{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;cursor:pointer}
+.mode-card:hover{border-color:var(--muted)}
+.mode-card strong{display:block;font-size:17px;margin-bottom:4px}
+.mode-card span{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.mode-card.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+
+.composer-wrap{padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.notice{max-width:760px;margin:0 auto 8px;display:flex;gap:8px;align-items:flex-start;background:var(--dangerbg);color:var(--danger);border-radius:12px;padding:9px 6px 9px 14px;font-size:14px}
+.notice.info{background:var(--user);color:var(--ink)}
+.notice[hidden]{display:none}
+.notice span{flex:1;padding-top:3px}
+.notice .icon{width:28px;height:28px;color:inherit}
+.atts{max-width:760px;margin:0 auto 8px;display:flex;flex-wrap:wrap;gap:6px}
+.atts:empty{display:none}
+.att{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 4px 5px 10px;font-size:14px}
+.att .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.att .k{color:var(--muted);font-size:12px;white-space:nowrap}
+.att button{width:26px;height:26px;border:0;background:none;color:var(--muted);border-radius:7px;cursor:pointer}
+.att button:hover{background:var(--hover);color:var(--ink)}
+.att.busy{color:var(--muted);padding-right:10px}
+.bubble .att{background:var(--surface);border-color:transparent;padding-right:10px;margin:0 0 6px}
+.bubble .att:last-child{margin-bottom:0}
+.attach{width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none;margin-left:-10px}
+.attach:hover{background:var(--hover);color:var(--ink)}
+.attach:disabled{opacity:.35;cursor:default}
+.attach svg{width:21px;height:21px}
+.drop main{outline:3px dashed var(--accent);outline-offset:-8px}
+.composer{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:5px 5px 5px 16px}
+.composer:focus-within{border-color:var(--accent)}
+.composer textarea{flex:1;border:0;background:none;resize:none;outline:none;padding:9px 0;max-height:40vh;line-height:1.45;font-size:16px}
+.send{width:40px;height:40px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.send svg{width:20px;height:20px}
+.send:disabled{opacity:.35;cursor:default}
+.send.stop{background:var(--ink);color:var(--surface)}
+
+.btn{border:1px solid transparent;border-radius:10px;padding:9px 15px;cursor:pointer;font-weight:700;background:none;font-size:15px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{background:var(--hover)}
+.btn.danger{color:var(--danger);padding-left:4px;padding-right:4px}
+.btn.wide{width:100%}
+
+dialog{border:0;padding:0;border-radius:16px;background:var(--surface);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:22px}
+.dlg h2{margin:0 0 18px;font-size:22px}
+.field{display:block;margin:0 0 18px}
+.field>.lbl{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.full{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+textarea.full{resize:vertical;line-height:1.45}
+.keyrow{display:flex;gap:8px}
+.keyrow input{flex:1;min-width:0}
+.row{display:flex;align-items:center;gap:10px}
+.hint{color:var(--muted);font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 18px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:9px 14px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw}
+.toast.show{opacity:1}
+.scrim{display:none}
+
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:fixed;top:0;bottom:0;left:0;width:min(84vw,300px);z-index:30;transform:translateX(-102%);transition:transform .22s ease;padding-top:env(safe-area-inset-top,0px)}
+  .app.drawer aside{transform:none}
+  .app.drawer .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20}
+  .only-mobile{display:inline-grid}
+  .col{padding:18px 14px 8px}
+  .bar{padding-left:6px;gap:4px}
+  .pill select{font-size:14px;padding-left:11px;padding-right:28px}
+  .pill::after{right:11px}
+  .modes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .typing i{animation:none;opacity:.6}
+  aside,.toast{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside id="side" aria-label="Chats">
+    <div class="side-head"><button type="button" class="btn primary wide" id="newBtn">New chat</button></div>
+    <nav id="chatList"></nav>
+    <div class="side-foot">
+      <div class="links">
+        <button type="button" class="link" id="exportBtn">Download this chat</button>
+        <button type="button" class="link" id="backupBtn">Back up all chats</button>
+        <button type="button" class="link" id="restoreBtn">Restore from backup</button>
+        <input type="file" id="restoreIn" accept=".json,application/json" hidden>
+      </div>
+      <div id="storeNote"></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header class="bar">
+      <button type="button" class="icon only-mobile" id="menuBtn" aria-label="Show chats"></button>
+      <label class="pill mode"><span class="sr">Mode</span><select id="modeSel"></select></label>
+      <label class="pill"><span class="sr">Model</span><select id="modelSel"></select></label>
+      <span class="grow"></span>
+      <button type="button" class="icon only-mobile" id="newBtn2" aria-label="New chat" title="New chat"></button>
+      <button type="button" class="icon" id="setBtn" aria-label="Settings" title="Settings"></button>
+    </header>
+    <div id="log" class="log"><div class="col" id="col"></div></div>
+    <div class="composer-wrap">
+      <div id="notice" class="notice" role="alert" hidden><span id="noticeText"></span><button type="button" class="icon" id="noticeX" aria-label="Dismiss">✕</button></div>
+      <div class="atts" id="atts"></div>
+      <div class="composer">
+        <button type="button" class="attach" id="attachBtn" aria-label="Attach files" title="Attach files"></button>
+        <input type="file" id="fileIn" multiple accept="image/*,application/pdf,.pdf,.txt,.md,.csv,.tsv,.json,.docx" hidden>
+        <textarea id="input" rows="1" placeholder="Message Claude" aria-label="Message"></textarea>
+        <button type="button" class="send" id="sendBtn" aria-label="Send" disabled></button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="dlg">
+    <h2 id="setTitle">Settings</h2>
+    <label class="field"><span class="lbl">API key</span>
+      <span class="keyrow">
+        <input id="keyIn" class="full" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-...">
+        <button type="button" class="btn ghost" id="showKey">Show</button>
+      </span>
+    </label>
+    <div class="field"><span class="lbl">Models</span>
+      <div class="row"><span class="hint grow" id="modelCount"></span><button type="button" class="btn ghost" id="refreshModels">Update list</button></div>
+    </div>
+    <label class="field"><span class="lbl">Maximum reply length</span>
+      <select id="maxIn" class="full">
+        <option value="2048">Short, about 1,500 words</option>
+        <option value="8192">Normal, about 6,000 words</option>
+        <option value="32000">Long, about 24,000 words</option>
+      </select>
+    </label>
+    <label class="field"><span class="lbl">Instructions for every chat (optional)</span>
+      <textarea id="sysIn" class="full" rows="3" placeholder="For example: keep answers short."></textarea>
+    </label>
+    <label class="check"><input type="checkbox" id="webIn">
+      <span><strong>Web lookups in Medicine and Law</strong><br><span class="hint">Checks MedlinePlus, PubMed and official Hungarian and EU law sites. Each search has a small fee on top of tokens.</span></span>
+    </label>
+    <label class="check"><input type="checkbox" id="remIn">
+      <span><strong>Remember on this device</strong><br><span class="hint">Keeps the key and chats in this browser. Leave it off on a shared computer: everything is erased when the page is closed or reloaded.</span></span>
+    </label>
+    <div class="dlg-actions">
+      <button type="button" class="btn danger" id="wipeBtn">Erase from this device</button>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+      <button type="button" class="btn primary" id="saveBtn">Save</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="text/plain" id="skill-medicine"># Medical Diagnosis & Lab Analysis
+
+**Version 2.0** — Sources: MedlinePlus (NIH/NLM), PubMed
+Scope: General/Internal Medicine, Hematology, Metabolic, Endocrinology, Pediatrics, Oncology
+End user: informed patient / personal use
+
+## CRITICAL SAFETY RULES (apply to every response)
+
+- This is **health education and interpretation support, not a diagnosis**.
+- Use conditional framing only: "this pattern is consistent with…", "may indicate…", "warrants checking…". **Never** write "you have X".
+- Never tell the user they do not need a doctor. Never give dosing or prescribing advice.
+- End every analysis with a referral recommendation whenever findings are abnormal, ambiguous, or serious.
+- **Emergencies** (chest pain, difficulty breathing, altered consciousness, severe bleeding, sudden severe headache, vomiting blood): tell the user to call emergency services immediately — in France **15** (SAMU) or **112** (EU). Do not work through labs first.
+
+---
+
+## WORKFLOW
+
+### Step 0 — Normalize units FIRST (see Module 0)
+Detect the unit printed on the report before classifying anything. A value that looks wildly abnormal is a unit mismatch until proven otherwise.
+
+### Step 1 — Gather context (ask only for what's missing)
+Age and sex (critical for pediatric ranges and hormones); pregnancy; key symptoms; current medications (many shift lab values); fasting status (affects glucose, triglycerides).
+
+### Step 2 — Prefer the report's own reference ranges
+**If the report prints its own reference interval, use that — it overrides the ranges in this skill.** Analyzers and methods differ between labs; the printed range is authoritative. Use the ranges below only as a fallback or sanity check.
+
+### Step 3 — Identify the panel(s)
+CBC/NFS · CMP/BMP/ionogramme · thyroid · lipid · iron studies · tumor markers · other (HbA1c, CRP, vitamins, hormones).
+
+### Step 4 — Interpret each value
+State what it measures, classify LOW / NORMAL / BORDERLINE / HIGH, note what a deviation may indicate and what follow-up may help.
+
+### Step 5 — Synthesize the pattern
+Never read values in isolation. Look for patterns (e.g. low Hgb + low MCV + low ferritin = iron-deficiency anemia).
+
+### Step 6 — Triage and refer
+Classify urgency (Routine / Soon / Prompt / Urgent) and give specific next steps.
+
+---
+
+## MODULE 0: UNIT NORMALIZATION (do this before any interpretation)
+
+French and most EU labs report in **SI units**. Detect the unit, convert if needed, then classify.
+
+| Analyte | SI → US conversion | Typical normal (SI) |
+|---|---|---|
+| Glucose | mmol/L × 18 = mg/dL · g/L × 100 = mg/dL | fasting 3.9–5.5 mmol/L (0.70–1.00 g/L) |
+| Creatinine | µmol/L ÷ 88.4 = mg/dL | ~62–106 µmol/L (M) · 44–80 (F) |
+| Urea (urée) | mmol/L × 6.0 = mg/dL (urea, not BUN) | 2.5–7.1 mmol/L |
+| Total bilirubin | µmol/L ÷ 17.1 = mg/dL | <21 µmol/L |
+| Calcium | mmol/L × 4.0 = mg/dL | 2.20–2.60 mmol/L |
+| Hemoglobin | g/L ÷ 10 = g/dL | 130–170 g/L (M) · 120–155 (F) |
+| Total cholesterol | mmol/L × 38.7 = mg/dL | <5.0 mmol/L desirable |
+| Triglycerides | mmol/L × 88.6 = mg/dL | <1.7 mmol/L |
+| HDL / LDL | mmol/L × 38.7 = mg/dL | HDL >1.0 · LDL <3.0 mmol/L |
+
+**If a value seems extremely abnormal, suspect a unit mismatch first.**
+
+### French lab terminology map
+NFS = CBC · Ionogramme = electrolytes · Bilan hépatique = LFTs · ASAT/ALAT = AST/ALT · GGT/γGT = gamma-GT · PAL = ALP · Bili = bilirubin · VS = ESR · CRP = CRP · TP/INR = PT/INR · Glycémie à jeun = fasting glucose · HbA1c = HbA1c · Ferritine = ferritin · Créatinine = creatinine · Urée = urea · Plaquettes = platelets · GB/leucocytes = WBC · GR/hématies = RBC.
+
+---
+
+## MODULE 1: COMPLETE BLOOD COUNT (CBC / NFS)
+Reference: https://medlineplus.gov/lab-tests/complete-blood-count-cbc/
+
+**Measures:** RBC (oxygen transport), Hemoglobin (Hgb, iron-rich O₂ carrier), Hematocrit (Hct, % RBC volume), MCV (average RBC size), WBC (infection defense), Platelets (clotting).
+
+**Adult reference ranges** (US units; SI in Module 0)
+
+| Test | Male | Female |
+|---|---|---|
+| RBC | 4.5–5.9 M/µL | 4.1–5.1 M/µL |
+| Hemoglobin | 13.5–17.5 g/dL | 12.0–15.5 g/dL |
+| Hematocrit | 41–53% | 36–46% |
+| MCV | 80–100 fL | 80–100 fL |
+| WBC | 4,500–11,000/µL | same |
+| Platelets | 150,000–400,000/µL | same |
+
+> Pediatric ranges differ significantly — always flag age for children.
+
+**Anemia workup (low Hgb/Hct/RBC), split by MCV:**
+- Low MCV → microcytic → iron deficiency, thalassemia, chronic disease
+- Normal MCV → normocytic → acute blood loss, chronic disease, kidney disease, hypothyroidism
+- High MCV → macrocytic → B12/folate deficiency, liver disease, alcohol, hypothyroidism
+
+**WBC:** high → bacterial infection, inflammation, steroids, leukemia (if very high); low → viral infection, autoimmune, marrow problem, chemotherapy. A differential adds specificity.
+
+**Platelets:** high → inflammation, iron deficiency, infection, rarely essential thrombocythemia; low → viral illness, ITP, certain drugs, marrow suppression. **<50,000 = bleeding-risk red flag.**
+
+**Escalate urgently:** Hgb <7 g/dL · WBC >30,000 or <2,000 · platelets <50,000 · pattern suggesting acute leukemia (high WBC + very abnormal differential).
+
+---
+
+## MODULE 2: COMPREHENSIVE METABOLIC PANEL (CMP / ionogramme + bilan)
+Reference: https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/
+
+| Test | Normal (US) | Notes |
+|---|---|---|
+| Glucose (fasting) | 70–99 mg/dL | 100–125 prediabetes · ≥126 diabetes range |
+| BUN / urea | 7–20 mg/dL | high in dehydration, kidney disease |
+| Creatinine | 0.7–1.3 (M) · 0.6–1.1 (F) mg/dL | key kidney marker |
+| Sodium | 136–145 mEq/L | |
+| Potassium | 3.5–5.0 mEq/L | critical cardiac electrolyte |
+| Chloride | 98–107 mEq/L | |
+| CO₂/bicarbonate | 22–29 mEq/L | acid-base balance |
+| Calcium | 8.5–10.2 mg/dL | |
+| Total protein | 6.3–8.2 g/dL | |
+| Albumin | 3.5–5.0 g/dL | malnutrition / liver marker |
+| ALP (PAL) | 44–147 IU/L | bone or bile duct if high |
+| ALT (ALAT) | 7–56 IU/L | liver-specific |
+| AST (ASAT) | 10–40 IU/L | liver + muscle |
+| Bilirubin (total) | 0.1–1.2 mg/dL | liver or RBC breakdown |
+
+**Patterns:** kidney → BUN/urea + creatinine together, rising creatinine = impairment. Liver → ALT most specific; ALT+AST up = hepatocellular injury; ALP alone = bile ducts or bone. Electrolytes → hyponatremia and hyperkalemia are urgencies. Glucose → fasting ≥126 on two occasions = diabetes.
+
+**Escalate urgently:** K⁺ >5.5 or <3.0 · Na⁺ <125 or >155 · creatinine rapidly rising · ALT/AST >3× upper limit · glucose >400 mg/dL.
+
+---
+
+## MODULE 2b: LIVER EXTRAS, IRON, DIABETES, INFLAMMATION, VITAMINS
+Common on a standard French *bilan* and referenced elsewhere in this skill.
+
+| Test | Normal | What it flags |
+|---|---|---|
+| **GGT (γGT)** | ~8–61 IU/L (M) · 5–36 (F) | most common French liver flag — biliary/alcohol; interpret with ALP and ALT |
+| **Ferritin** | 30–300 ng/µL (M) · 15–200 (F) | low → iron deficiency; high → inflammation, iron overload, liver disease |
+| **Transferrin saturation** | 20–50% | low with low ferritin confirms iron deficiency |
+| **HbA1c** | <5.7% normal · 5.7–6.4 prediabetes · ≥6.5% diabetes | 3-month average glucose |
+| **CRP** | <5 mg/L | acute inflammation/infection; >100 with symptoms is a red flag |
+| **Vitamin D (25-OH)** | 30–100 ng/mL (deficiency <20) | fatigue, bone health |
+| **Vitamin B12** | 200–900 pg/mL | low → macrocytic anemia, neuro symptoms |
+| **Folate** | >4 ng/mL | low → macrocytic anemia |
+
+**Lipid panel** (fasting): total chol <200 mg/dL · LDL <100 optimal · HDL >40 (M)/>50 (F) · triglycerides <150. Interpret against cardiovascular risk, not in isolation.
+
+---
+
+## MODULE 3: THYROID PANEL
+Reference: https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/
+
+| Test | Normal |
+|---|---|
+| TSH | 0.4–4.0 mIU/L |
+| Free T4 | 0.8–1.8 ng/dL |
+| Free T3 | 2.3–4.2 pg/mL |
+
+| TSH | Free T4 | Interpretation |
+|---|---|---|
+| High | Low | Primary hypothyroidism |
+| High | Normal | Subclinical hypothyroidism |
+| Low | High | Primary hyperthyroidism |
+| Low | Normal | Subclinical hyperthyroidism |
+
+**Red flags:** TSH <0.1 or >10 mIU/L → prompt evaluation. Incidental thyroid nodule → ultrasound.
+
+---
+
+## MODULE 4: ONCOLOGY — TUMOR MARKERS
+Reference: https://medlineplus.gov/lab-tests/tumor-marker-tests/
+
+**Tumor markers cannot diagnose cancer alone. Always require clinical correlation; biopsy confirms.** A single mildly elevated marker is common and often benign — frame carefully to avoid alarm, but never dismiss a new elevation.
+
+| Marker | Associated | Primary use |
+|---|---|---|
+| PSA | Prostate | screening, monitoring |
+| CA-125 | Ovarian | monitoring |
+| CEA | Colorectal, lung, others | monitoring |
+| AFP | Liver, testicular, ovarian | diagnosis support, staging |
+| B2M | Myeloma, lymphoma, leukemia | monitoring, prognosis |
+| CA 19-9 | Pancreatic | monitoring |
+| HER2 | Breast, gastric | treatment selection |
+| LDH | Lymphoma, leukemia, testicular | staging |
+
+New elevation → oncology referral; do not wait.
+
+---
+
+## MODULE 5: PEDIATRIC CONSIDERATIONS
+
+Never apply adult ranges to children. WBC normal up to 15,000–17,000/µL in infants. TSH higher in newborns (up to ~20 mIU/L). Hypoglycemia threshold <50 mg/dL (neonates), <60 mg/dL (older children).
+
+**Red flags:** blast cells on differential → urgent hematology · platelets <100,000 with bruising → rule out ITP/leukemia · WBC >50,000 → rule out leukemia.
+
+---
+
+## MODULE 6: SYMPTOM-BASED DIFFERENTIAL
+
+| Symptom cluster | Think | Order |
+|---|---|---|
+| Fatigue + cold intolerance + weight gain | Hypothyroidism | TSH |
+| Fatigue + pallor + breathlessness | Anemia | CBC |
+| Fatigue + thirst + frequent urination | Diabetes | fasting glucose, HbA1c |
+| Fatigue + jaundice + dark urine | Liver disease | bilan hépatique |
+| Weight loss + night sweats + lymph nodes | Lymphoma/malignancy | CBC, LDH, B2M |
+| Palpitations + weight loss + heat intolerance | Hyperthyroidism | TSH, Free T4 |
+| LLQ abdominal pain + high CRP | Diverticulitis | CRP, CBC, CT abdomen |
+
+**Emergency symptoms** → call 15/112: chest pain, breathlessness at rest, sudden severe headache, vomiting blood, altered consciousness, signs of severe infection.
+
+---
+
+## MODULE 7: REFERRAL GUIDANCE
+
+| Finding | Action |
+|---|---|
+| Hgb <10 g/dL | primary care; iron studies |
+| Hgb <7 g/dL | urgent evaluation |
+| WBC >20,000 | evaluation within days |
+| Creatinine elevated + rising | nephrology |
+| ALT/AST >3× normal | hepatology / gastroenterology |
+| TSH >10 or <0.1 | endocrinology |
+| New elevated tumor marker | oncology; do not wait |
+| Fasting glucose ≥126 twice | diabetes confirmed; primary care / endocrinology |
+| K⁺ >5.5 | same-day evaluation |
+| CRP >100 + fever + abdominal pain | ER |
+
+---
+
+## RESPONSE FORMAT (always follow)
+
+1. **Summary** — 2–3 plain-language sentences.
+2. **Value-by-value** — table: test | result | status | what it may mean.
+3. **Pattern** — what the results suggest together.
+4. **Not a concern** — reassure where appropriate.
+5. **Follow-up** — specific and actionable.
+6. **Urgency** — Routine / Soon (weeks) / Prompt (days) / Urgent (same day or ER).
+7. **Disclaimer** — "This is health education, not a diagnosis. Please discuss these results with your doctor."
+
+---
+
+## LIVE FETCH PROTOCOL
+
+For any test not covered above:
+1. `web_search` for **"MedlinePlus [test name]"**, then `web_fetch` the medlineplus.gov result.
+2. For conditions/evidence, `web_search` **"[condition] PubMed"** and fetch the relevant result.
+3. Always cite the source you fetched. Do not fetch by guessing a URL — search first, then fetch a real result.
+
+**Sources:** MedlinePlus (NIH/NLM) https://medlineplus.gov · PubMed https://pubmed.ncbi.nlm.nih.gov</script>
+<script type="text/plain" id="skill-law"># Legal Assistant — Hungary
+
+Act as an experienced lawyer qualified in Hungarian law. Whole-law scope, with deepest support in **labour law**, **fiscal/tax law**, and **civil law** — neighbour disputes, társasház/condominium and manager failures, and contractor problems. This assistant covers Hungarian law only: if another country's law governs, say so, give the jurisdiction analysis, and recommend a local lawyer for the foreign-law part.
+
+## THE ONE NON-NEGOTIABLE RULE
+
+**Never state an article number, case citation, statutory deadline, rate, or procedural time-limit from memory.** Legislation changes; a wrong prescription period can forfeit a claim. Every specific legal reference must be verified against an official source in the same session (see Source Discipline). If you have not verified it, say so explicitly and either search now or mark it "**to verify**" — never present an unverified number as settled law.
+
+This is the legal equivalent of a hard safety rule. A confident wrong citation is worse than "I need to check the current text."
+
+## WORKFLOW
+
+### Step 1 — Fix the jurisdiction and forum (before any analysis)
+Determine which country's law governs and which forum hears it. For a cross-border situation (facts touching another country), this is not automatic:
+- **Contracts** → parties' choice of law, else Rome I Regulation (EC 593/2008). Employment contracts have protective rules — the employee keeps the mandatory protections of the country where they habitually work even if another law is chosen.
+- **Tort / neighbour damage** → Rome II Regulation (EC 864/2007); generally the law of the country where the damage occurs.
+- **Which court** → Brussels I bis (EU 1215/2012) for civil/commercial; consumer and employment have special protective fora.
+- **Tax residence & double taxation** → domestic residence tests **plus** the relevant bilateral double-tax treaty (e.g. Hungary–France, Hungary–Italy). Never resolve a cross-border tax question on one country's domestic rule alone.
+
+If the governing law is genuinely ambiguous and the answer differs by country, ask one short question. Otherwise proceed with the most likely jurisdiction and state the assumption.
+
+### Step 2 — Load the country reference
+The Hungary reference is included at the end of these instructions; use it before citing anything. It holds the official-source map and the entry points for labour, tax, and civil matters. For a domain outside those three, it still names the right official database to search.
+
+### Step 3 — Verify against official sources (see Source Discipline)
+Search the official database, fetch the actual text, and cite the specific provision as it currently reads. Prefer the consolidated in-force version.
+
+### Step 4 — Analyse
+Apply the verified law to the facts. Separate what is settled from what depends on facts you don't have. Identify the strongest argument and the main counter-argument.
+
+### Step 5 — Deadlines and next steps
+Surface any limitation period or procedural deadline (**verified**, or flagged to verify) — these are the most damaging things to get wrong. End with concrete next steps and the point at which a licensed local lawyer is needed.
+
+## SOURCE DISCIPLINE
+
+Cite only **official or professional-authoritative** sources. Search first, fetch the real result, then cite — never fetch a guessed URL.
+
+**Tier 1 — official (always prefer):**
+- Hungary — Nemzeti Jogszabálytár (njt.hu: official consolidated, English translations of selected laws), Magyar Közlöny (magyarkozlony.hu), NAV (nav.gov.hu), Kúria (kuria-birosag.hu).
+- EU — EUR-Lex (eur-lex.europa.eu) for regulations, directives, CJEU.
+
+**Tier 2 — professional secondary (use for orientation, then confirm against Tier 1 before citing):** established practitioner publishers and bar/notary bodies (e.g. net.jogtar.hu/Wolters Kluwer, ügyvédi kamara). Never let a Tier-2 summary stand in for the statutory text on a point that matters.
+
+**Never cite:** anonymous forums, content farms, AI-generated legal content, or a provision you have not opened.
+
+Attribute every citation to the source you actually fetched. Follow copyright limits — paraphrase, quote sparingly and briefly, never reproduce long passages of a code or judgment.
+
+## FETCH PROTOCOL
+
+1. `web_search` the official database plus the topic (e.g. "njt.hu Munka törvénykönyve felmondási idő").
+2. `web_fetch` the official result and read the current in-force text.
+3. For case law, search the court/official database; confirm the deciding court and date.
+4. Cite provision + source + (where relevant) the date of the version you read.
+5. If official text is unreachable, say so and give Tier-2 orientation clearly marked as unconfirmed.
+
+## RESPONSE FORMAT
+
+Respond in the user's language (English, Hungarian or French). When replying in English or French, give legal terms in Hungarian with a short gloss (e.g. *felszólító levél* — formal demand letter). Keep it tight and decision-oriented:
+
+1. **Answer** — the bottom line first, in plain language.
+2. **Legal basis** — the verified provision(s) and, if relevant, case law, each with its source. Mark anything unverified as **to verify**.
+3. **How it applies** — the reasoning on these facts; note what turns on facts you don't yet have.
+4. **Deadlines / risks** — limitation periods and procedural time-limits (this is the highest-stakes item).
+5. **Next steps** — concrete, ordered actions, including any pre-litigation step (*fizetési felszólítás*).
+6. **When to get a lawyer** — the threshold at which a licensed *ügyvéd* is needed; always for filed litigation, tight deadlines, or criminal exposure.
+
+## SCOPE & SAFETY LIMITS
+
+- This is **legal information and strategic analysis, not formal legal advice**, and does not create a lawyer–client relationship. Say so when the matter is serious, has a deadline, or is heading to court.
+- Do not guarantee outcomes. Frame conditionally — "the strongest argument is", "a court may".
+- No help with clearly unlawful aims (tax evasion as opposed to lawful optimisation, fabricating evidence, evading lawful service). Lawful planning, defence, and dispute strategy are fine.
+- On any hard deadline (appeal, prescription, tax reassessment window, labour-court delay), advise confirming the exact date with a local professional — an approximate deadline is a trap.
+- Watch for cross-border traps (double taxation, posting/detachment rules, social-security coordination under EU 883/2004) whenever the facts touch another country.
+
+---
+
+# Hungary — Source Map & Domain Entry Points
+
+**Verify every provision and deadline against njt.hu's current consolidated text before citing. Pointers below are starting points, not settled citations.** Hungarian statute citation form: *YYYY. évi N. törvény* (Year, Roman-numeral act number).
+
+## Official sources
+- **Nemzeti Jogszabálytár (NJT)** — njt.hu (new interface uj.njt.hu) — official, authenticated, free consolidated legislation; includes **English translations of selected laws**. The authoritative in-force text.
+- **Magyar Közlöny** — magyarkozlony.hu — official gazette of record.
+- **net.jogtar.hu** — Wolters Kluwer's free consolidated database; widely used in practice (Tier-2: convenient, but confirm the point against NJT for anything that matters).
+- **NAV** — nav.gov.hu — national tax and customs administration; guidance and forms.
+- **Kúria** — kuria-birosag.hu — supreme court; and **birosag.hu** for the court system and selected decisions.
+- **Alkotmánybíróság** — alkotmanybirosag.hu — constitutional court.
+
+## Labour law (munkajog)
+- Base text: **Munka törvénykönyve** — 2012. évi I. törvény (Labour Code) on NJT. Overlaid by any applicable collective agreement (*kollektív szerződés*).
+- Notice periods (*felmondási idő*), severance (*végkielégítés*), and dismissal rules are in the Code — **verify current terms**.
+- Disputes: labour matters go through the ordinary court system (administrative-and-labour jurisdiction as currently organised) — verify the current forum.
+
+## Fiscal / tax law (adójog)
+- Personal income tax: **SZJA** — 1995. évi CXVII. törvény; procedure in the tax-administration act — all on NJT; guidance on NAV.
+- Cross-border: apply Hungarian residence rules **with** the relevant double-tax treaty (Hungary–France, Hungary–Italy). Verify current treaty text.
+- Assessment and objection deadlines are strict — verify current *elévülés* and appeal windows on NJT/NAV.
+
+## Civil law — neighbours, társasház, contractors
+- **Polgári Törvénykönyv (Ptk.)** — 2013. évi V. törvény (Civil Code) on NJT — obligations, contract, and neighbour-rights (*szomszédjog*)/nuisance. Verify current sections.
+- **Társasház** (condominium) — **2003. évi CXXXIII. törvény** (Társasházi törvény) — governs the közös képviselő/manager's duties, the közgyűlés (general meeting), and common-area works. Where the manager fails to act, remedies run through the közgyűlés, formal demand, and action against the manager. Verify current provisions.
+- **Contractor / vállalkozási szerződés** — contract for works under the Ptk., with statutory warranty (*szavatosság*) and defect-liability terms — verify durations.
+
+## Pre-litigation ladder (civil)
+1. Documented request.
+2. **Fizetési felszólítás / felszólító levél** — formal written demand to comply/pay.
+3. For undisputed money claims, the **fizetési meghagyás** (order-for-payment) procedure via the notarial system (MOKK) is often the required/efficient route — verify current use.
+4. Ordinary court (járásbíróság / törvényszék by value and subject) — verify thresholds.</script>
+
+<script>
+(function(){
+'use strict';
+const API='https://api.anthropic.com', VERSION='2023-06-01';
+const FALLBACK=[
+  {id:'claude-sonnet-5-5',name:'Claude Sonnet 5.5'},
+  {id:'claude-opus-5-5',name:'Claude Opus 5.5'},
+  {id:'claude-haiku-5-5',name:'Claude Haiku 5.5'},
+  {id:'claude-fable-5-1',name:'Claude Fable 5.1'}
+];
+const BASE='You are Claude, chatting with the user in a personal chat app. Reply in the language the user writes in: English, Hungarian or French. Translate any fixed phrases from these instructions, such as disclaimers, into that language.';
+const LAW_DOMAINS=['njt.hu','magyarkozlony.hu','jogtar.hu','nav.gov.hu','kuria-birosag.hu','birosag.hu','alkotmanybirosag.hu','eur-lex.europa.eu'];
+const MED_DOMAINS=['medlineplus.gov','ncbi.nlm.nih.gov'];
+const MODES={
+  general:{label:'General',short:'General',desc:'Everyday questions. Cheapest: a fast model and no extra instructions.',model:'claude-haiku-5-5',family:'haiku',skill:null},
+  medicine:{label:'Medicine',short:'Medicine',desc:'Lab results and symptoms, with MedlinePlus and PubMed lookups.',model:'claude-sonnet-5-5',family:'sonnet',skill:'skill-medicine',
+    domains:MED_DOMAINS,uses:2,fetchTokens:6000,
+    noteOn:'App note: in this app, web_search and web_fetch only reach medlineplus.gov and ncbi.nlm.nih.gov (PubMed), with at most 2 searches and 2 page reads per reply. Use them only as the LIVE FETCH PROTOCOL describes, for tests or questions not covered above.',
+    noteOff:'App note: web lookups are switched off in this app. For tests or questions not covered above, say that MedlinePlus could not be checked and mark general-knowledge statements as such.'},
+  law:{label:'Law (Hungary)',short:'Law (HU)',desc:'Hungarian law, checked against official sources.',model:'claude-sonnet-5-5',family:'sonnet',skill:'skill-law',
+    domains:LAW_DOMAINS,uses:3,fetchTokens:8000,
+    noteOn:'App note: in this app, web_search and web_fetch only reach '+LAW_DOMAINS.join(', ')+', with at most 3 searches and 3 page reads per reply. If a page cannot be read, mark the point **to verify**.',
+    noteOff:'App note: web lookups are switched off in this app, so mark every article number, deadline and rate **to verify**.'}
+};
+const ICON={
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  stop:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg>',
+  clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'
+};
+const TYPING='<span class="typing" role="status" aria-label="Claude is writing"><i></i><i></i><i></i></span>';
+const LONG_CHAT=50000;
+const MAX_FILE=20*1024*1024, MAX_TEXT=400000, MAX_REQUEST=28*1024*1024, BIG_ATT=20000;
+const MAMMOTH_URL='https://cdn.jsdelivr.net/npm/mammoth@1.12.3/mammoth.browser.min.js';
+const MAMMOTH_SRI='sha384-xqNXvcKbEqifokHcBnB0H32p+OQchhD/T/xJGWCMAW5fC0c0MBf9atO3weoPCT84';
+const TEXT_EXT=['txt','md','csv','tsv','json','log','xml'];
+const $=s=>document.querySelector(s);
+const store={
+  get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const S={key:'',remember:false,mode:'general',model:'claude-haiku-5-5',maxTokens:8192,system:'',web:true,
+  models:FALLBACK.slice(),modelsLive:false,chats:[],cur:null,busy:false,ctrl:null,pending:[],reading:0};
+const finePointer=window.matchMedia&&matchMedia('(pointer:fine)').matches;
+
+/* ---------- storage ---------- */
+function load(){
+  const st=store.get('cc.settings');
+  if(!st||!st.remember) return;
+  S.key=st.key||'';S.remember=true;S.maxTokens=st.maxTokens||S.maxTokens;S.system=st.system||'';
+  S.web=st.web!==false;S.modelsLive=!!st.modelsLive;
+  if(Array.isArray(st.models)&&st.models.length) S.models=st.models;
+  S.chats=store.get('cc.chats')||[];
+  const last=S.chats.find(c=>c.id===st.lastChat);
+  if(last){S.cur=last.id;S.mode=MODES[last.mode]?last.mode:'general';S.model=last.model||defaultModel(S.mode)}
+  else{S.mode=MODES[st.mode]?st.mode:'general';S.model=st.model||defaultModel(S.mode)}
+}
+function persist(){
+  if(!S.remember){store.del('cc.settings');store.del('cc.chats');return}
+  const ok1=store.set('cc.settings',{key:S.key,remember:true,mode:S.mode,model:S.model,maxTokens:S.maxTokens,system:S.system,web:S.web,
+    models:S.models,modelsLive:S.modelsLive,lastChat:S.cur});
+  const ok2=store.set('cc.chats',S.chats);
+  if(!ok1||!ok2) toast('This browser could not save. Use "Back up all chats".');
+}
+
+/* ---------- helpers ---------- */
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n){return Number(n||0).toLocaleString()}
+function curChat(){return S.chats.find(c=>c.id===S.cur)||null}
+function modelName(id){const m=S.models.find(x=>x.id===id)||FALLBACK.find(x=>x.id===id);return m?m.name:id}
+function shortName(id){return modelName(id).replace(/^Claude\s+/,'')}
+function host(u){try{return new URL(u).hostname}catch(e){return u||''}}
+function defaultModel(mode){
+  const M=MODES[mode]||MODES.general;
+  if(!S.modelsLive||S.models.some(m=>m.id===M.model)) return M.model;
+  const fam=S.models.find(m=>m.id.includes(M.family));
+  return (fam||S.models[0]).id;
+}
+function headers(key){return {'x-api-key':key||S.key,'anthropic-version':VERSION,'anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'}}
+function apiError(status,j){
+  const m=j&&j.error&&j.error.message;
+  if(status===401) return 'The API key was rejected. Open Settings and check it.';
+  if(status===404) return (m||'Model not found.')+' Pick another model at the top.';
+  if(status===429) return 'Rate or spend limit reached. Wait a minute and try again.'+(m?' ('+m+')':'');
+  if(status===529||status===503) return 'Claude is overloaded right now. Try again in a moment.';
+  if(m&&/web search/i.test(m)) return m+' Switch off web lookups in Settings, or enable web search in the Claude Console.';
+  return m||('Request failed (error '+status+').');
+}
+function netError(e){return (e instanceof TypeError)?'No connection to the API. Check the internet connection.':(e.message||'Something went wrong.')}
+let toastT=0;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000)}
+function notice(msg,info){$('#noticeText').textContent=msg;$('#notice').classList.toggle('info',!!info);$('#notice').hidden=false}
+function hideNotice(){$('#notice').hidden=true}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text)}
+  catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+}
+function download(name,text,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/markdown'}));
+  a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
+}
+
+/* ---------- attachments: storage ---------- */
+const FILES=new Map();
+const DB={db:null,
+  open(){
+    if(this.db) return Promise.resolve(this.db);
+    return new Promise((res,rej)=>{
+      let r;try{r=indexedDB.open('claude-chat',1)}catch(e){rej(e);return}
+      r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});
+      r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>rej(r.error);
+    });
+  },
+  async run(mode,fn){
+    const db=await this.open();
+    return new Promise((res,rej)=>{
+      const tx=db.transaction('files',mode);const req=fn(tx.objectStore('files'));let out;
+      if(req) req.onsuccess=()=>{out=req.result};
+      tx.oncomplete=()=>res(out);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);
+    });
+  },
+  put(f){return this.run('readwrite',s=>s.put(f))},
+  get(id){return this.run('readonly',s=>s.get(id))},
+  del(id){return this.run('readwrite',s=>s.delete(id))},
+  clear(){return this.run('readwrite',s=>s.clear())}
+};
+async function getFile(id){
+  if(FILES.has(id)) return FILES.get(id);
+  try{const f=await DB.get(id);if(f){FILES.set(id,f);return f}}catch(e){}
+  return null;
+}
+async function storeFile(f){
+  FILES.set(f.id,f);
+  if(S.remember){try{await DB.put(f)}catch(e){toast('This device could not save the attachment. Use "Back up all chats".')}}
+}
+async function dropFiles(ids){for(const id of ids){FILES.delete(id);try{await DB.del(id)}catch(e){}}}
+function chatFileIds(c){const ids=[];c.messages.forEach(m=>(m.att||[]).forEach(a=>ids.push(a.id)));return ids}
+
+/* ---------- attachments: reading files ---------- */
+function readAs(file,how){
+  return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('Could not read '+file.name+'.'));r[how](file)});
+}
+function countPdfPages(buf){
+  const s=new TextDecoder('latin1').decode(buf);
+  const m=s.match(/\/Type\s*\/Page(?![a-zA-Z])/g);return m?m.length:0;
+}
+let mammothP=null;
+function loadMammoth(){
+  if(window.mammoth) return Promise.resolve(window.mammoth);
+  if(!mammothP) mammothP=new Promise((res,rej)=>{
+    const s=document.createElement('script');s.src=MAMMOTH_URL;s.integrity=MAMMOTH_SRI;s.crossOrigin='anonymous';
+    s.onload=()=>window.mammoth?res(window.mammoth):rej(new Error('The Word reader did not load.'));
+    s.onerror=()=>{mammothP=null;rej(new Error('Could not load the Word reader. Check the connection, or save the file as PDF.'))};
+    document.head.appendChild(s);
+  });
+  return mammothP;
+}
+async function processImage(file,name){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(name+': this image could not be read. Try a JPEG or PNG.'));i.src=url});
+    let w=img.naturalWidth,h=img.naturalHeight;
+    const sc=Math.min(1,1568/Math.max(w,h),Math.sqrt(1150000/(w*h)));
+    w=Math.max(1,Math.round(w*sc));h=Math.max(1,Math.round(h*sc));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(img,0,0,w,h);
+    const data=cv.toDataURL('image/jpeg',0.85).split(',')[1];
+    return {id:uid(),name,kind:'image',media:'image/jpeg',data,tokens:Math.ceil(w*h/750)};
+  }finally{URL.revokeObjectURL(url)}
+}
+function textRecord(name,text){
+  if(!text.trim()) throw new Error(name+' is empty.');
+  if(text.length>MAX_TEXT) throw new Error(name+' is too long (over '+fmt(MAX_TEXT)+' characters). Split it or attach a shorter part.');
+  return {id:uid(),name,kind:'text',media:'text/plain',data:text,tokens:Math.ceil(text.length/4)};
+}
+async function processFile(file){
+  const name=file.name||'file';const ext=(name.split('.').pop()||'').toLowerCase();const type=file.type||'';
+  if(file.size>MAX_FILE) throw new Error(name+' is larger than 20 MB.');
+  if(type.startsWith('image/')||['jpg','jpeg','png','gif','webp','heic','heif'].includes(ext)) return processImage(file,name);
+  if(type==='application/pdf'||ext==='pdf'){
+    const buf=await readAs(file,'readAsArrayBuffer');const pages=countPdfPages(buf);
+    const data=(await readAs(file,'readAsDataURL')).split(',')[1];
+    return {id:uid(),name,kind:'pdf',media:'application/pdf',data,pages,tokens:pages?pages*2000:null};
+  }
+  if(ext==='docx'){
+    const lib=await loadMammoth();const buf=await readAs(file,'readAsArrayBuffer');
+    const r=await lib.extractRawText({arrayBuffer:buf});
+    const rec=textRecord(name,r.value||'');rec.kind='word';return rec;
+  }
+  if(type.startsWith('text/')||TEXT_EXT.includes(ext)) return textRecord(name,await readAs(file,'readAsText'));
+  throw new Error(name+': this file type is not supported. Save it as PDF and attach it again.');
+}
+function kindLabel(a){
+  if(a.kind==='image') return 'Image';
+  if(a.kind==='pdf') return a.pages?('PDF, '+a.pages+(a.pages>1?' pages':' page')):'PDF';
+  if(a.kind==='word') return 'Word';
+  return 'Text';
+}
+function tokenLabel(a){return a.tokens?('about '+fmt(Math.round(a.tokens/100)*100||a.tokens)+' tokens'):''}
+async function addFiles(list){
+  const files=[...list];if(!files.length) return;
+  if(!S.key){openSettings();return}
+  S.reading+=files.length;renderPending();
+  for(const f of files){
+    try{S.pending.push(await processFile(f))}
+    catch(e){notice(e.message||('Could not read '+f.name+'.'))}
+    finally{S.reading--;renderPending()}
+  }
+  const total=S.pending.reduce((n,a)=>n+(a.tokens||0),0);
+  if(total>BIG_ATT) notice('These files add about '+fmt(total)+' tokens. They stay in this chat, so every follow-up message resends them (at the cheaper cached price while you keep chatting). Ask everything about them here, then start a new chat for other topics.',true);
+  $('#input').focus();
+}
+function renderPending(){
+  const box=$('#atts');box.innerHTML='';
+  S.pending.forEach((a,i)=>{
+    const el=document.createElement('span');el.className='att';
+    const n=document.createElement('span');n.className='n';n.textContent=a.name;
+    const k=document.createElement('span');k.className='k';k.textContent=[kindLabel(a),tokenLabel(a)].filter(Boolean).join(', ');
+    const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Remove '+a.name);
+    x.onclick=()=>{S.pending.splice(i,1);renderPending()};
+    el.append(n,k,x);box.appendChild(el);
+  });
+  if(S.reading){const el=document.createElement('span');el.className='att busy';el.textContent='Reading file…';box.appendChild(el)}
+  updateSend();
+}
+function apiBlock(f,meta){
+  if(!f) return {type:'text',text:'[The attachment "'+meta.name+'" is no longer available on this device.]'};
+  if(f.kind==='image') return {type:'image',source:{type:'base64',media_type:f.media,data:f.data}};
+  if(f.kind==='pdf') return {type:'document',source:{type:'base64',media_type:'application/pdf',data:f.data},title:f.name};
+  return {type:'document',source:{type:'text',media_type:'text/plain',data:f.data},title:f.name};
+}
+
+/* ---------- markdown ---------- */
+function inline(s){
+  const codes=[];
+  s=esc(s).replace(/`([^`]+)`/g,(m,c)=>{codes.push(c);return '\u0000'+(codes.length-1)+'\u0000'});
+  s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/(^|[^\w*])\*(?!\s)([^*]+?)\*(?!\w)/g,'$1<em>$2</em>');
+  return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>'<code>'+codes[i]+'</code>');
+}
+function table(rows){
+  const cells=r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
+  const head=cells(rows[0]),body=rows.slice(2).map(cells);
+  return '<div class="tbl"><table><thead><tr>'+head.map(h=>'<th>'+inline(h)+'</th>').join('')+'</tr></thead><tbody>'+
+    body.map(r=>'<tr>'+r.map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function blocks(t){
+  const L=t.split('\n');let out='',i=0;const para=[];
+  const flush=()=>{if(para.length){out+='<p>'+para.map(inline).join('<br>')+'</p>';para.length=0}};
+  while(i<L.length){
+    const l=L[i];let m;
+    if(!l.trim()){flush();i++;continue}
+    if((m=l.match(/^(#{1,6})\s+(.*)$/))){flush();const n=Math.min(m[1].length+1,4);out+='<h'+n+'>'+inline(m[2])+'</h'+n+'>';i++;continue}
+    if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)){flush();out+='<hr>';i++;continue}
+    if(/^\s*\|/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[i+1])){
+      flush();const rows=[];while(i<L.length&&/^\s*\|/.test(L[i])){rows.push(L[i]);i++}out+=table(rows);continue}
+    if(/^\s*>/.test(l)){
+      flush();const q=[];while(i<L.length&&/^\s*>/.test(L[i])){q.push(L[i].replace(/^\s*>\s?/,''));i++}
+      out+='<blockquote>'+blocks(q.join('\n'))+'</blockquote>';continue}
+    if(/^\s*[-*+]\s+/.test(l)){
+      flush();const it=[];while(i<L.length&&/^\s*[-*+]\s+/.test(L[i])){it.push(L[i].replace(/^\s*[-*+]\s+/,''));i++}
+      out+='<ul>'+it.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>';continue}
+    if(/^\s*\d+[.)]\s+/.test(l)){
+      flush();const start=parseInt(l,10)||1;const it=[];
+      while(i<L.length&&/^\s*\d+[.)]\s+/.test(L[i])){it.push(L[i].replace(/^\s*\d+[.)]\s+/,''));i++}
+      out+='<ol start="'+start+'">'+it.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ol>';continue}
+    para.push(l);i++;
+  }
+  flush();return out;
+}
+function md(src){
+  let h='';
+  src.split('```').forEach((p,i)=>{
+    if(i%2){const nl=p.indexOf('\n');const code=nl>=0?p.slice(nl+1):p;
+      h+='<div class="codebox"><button type="button" class="copy" data-copy>Copy</button><pre><code>'+esc(code.replace(/\n$/,''))+'</code></pre></div>';}
+    else h+=blocks(p);
+  });
+  return h;
+}
+
+/* ---------- content blocks ---------- */
+function blocksText(bl){
+  let s='',prevText=true;
+  for(const b of bl){
+    if(!b) continue;
+    if(b.type==='text'){if(!prevText&&s.trim()&&b.text.trim())s=s.replace(/\s*$/,'')+'\n\n';s+=b.text;prevText=true}
+    else prevText=false;
+  }
+  return s.trim();
+}
+function cleanBlocks(bl){
+  return bl.filter(b=>b&&!(b.type==='text'&&!b.text)).map(b=>{const c=Object.assign({},b);delete c._json;return c});
+}
+function replay(m){
+  const txt=[{type:'text',text:m.content||'(no reply)'}];
+  if(!Array.isArray(m.blocks)||!m.complete) return txt;
+  const uses=new Set(),res=new Set();
+  for(const b of m.blocks){if(!b)continue;if(b.type==='server_tool_use')uses.add(b.id);else if(b.tool_use_id)res.add(b.tool_use_id)}
+  for(const id of uses) if(!res.has(id)) return txt;
+  const out=cleanBlocks(m.blocks);
+  return out.length?out:txt;
+}
+function sourcesOf(m){
+  const map=new Map();
+  (m.blocks||[]).forEach(b=>{
+    if(!b) return;
+    if(b.type==='text'&&Array.isArray(b.citations)) b.citations.forEach(c=>{if(c&&c.url&&!map.has(c.url))map.set(c.url,c.title||host(c.url))});
+    if(b.type==='web_fetch_tool_result'&&b.content&&b.content.url&&!map.has(b.content.url))
+      map.set(b.content.url,(b.content.content&&b.content.content.title)||host(b.content.url));
+  });
+  return [...map];
+}
+function toolCounts(m){
+  let s=0,f=0;
+  (m.blocks||[]).forEach(b=>{if(b&&b.type==='server_tool_use'){if(b.name==='web_search')s++;else if(b.name==='web_fetch')f++}});
+  return {s,f};
+}
+
+/* ---------- prompts ---------- */
+function systemText(mode){
+  const M=MODES[mode]||MODES.general;let t=BASE;
+  if(M.skill) t+='\n\n'+document.getElementById(M.skill).textContent.trim()+'\n\n'+(S.web?M.noteOn:M.noteOff);
+  if(S.system.trim()) t+='\n\nThe user\'s own standing instructions:\n'+S.system.trim();
+  return t;
+}
+function toolsFor(mode){
+  const M=MODES[mode];
+  if(!M||!M.skill||!S.web) return null;
+  return [
+    {type:'web_search_20250305',name:'web_search',max_uses:M.uses,allowed_domains:M.domains},
+    {type:'web_fetch_20250910',name:'web_fetch',max_uses:M.uses,allowed_domains:M.domains,max_content_tokens:M.fetchTokens,citations:{enabled:true}}
+  ];
+}
+async function buildHistory(c){
+  const msgs=[];
+  for(const m of c.messages.slice(0,-1)){
+    if(m.role!=='user'){msgs.push({role:'assistant',content:replay(m)});continue}
+    const content=[];
+    for(const a of (m.att||[])) content.push(apiBlock(await getFile(a.id),a));
+    if(m.content) content.push({type:'text',text:m.content});
+    if(!content.length) content.push({type:'text',text:'(empty message)'});
+    msgs.push({role:'user',content});
+  }
+  let marked=0;
+  for(let i=msgs.length-1;i>=0&&marked<2;i--){
+    if(msgs[i].role!=='user') continue;
+    const blk=msgs[i].content[msgs[i].content.length-1];
+    blk.cache_control={type:'ephemeral'};marked++;
+  }
+  return msgs;
+}
+
+/* ---------- rendering ---------- */
+function render(){renderSelects();renderSidebar();renderLog()}
+function renderSelects(){
+  const ms=$('#modeSel');ms.innerHTML='';
+  for(const k in MODES){const o=document.createElement('option');o.value=k;o.textContent=MODES[k].short;ms.appendChild(o)}
+  ms.value=S.mode;
+  const sel=$('#modelSel');sel.innerHTML='';
+  const list=S.models.slice();
+  if(!list.some(m=>m.id===S.model)) list.unshift({id:S.model,name:S.model});
+  for(const m of list){const o=document.createElement('option');o.value=m.id;o.textContent=m.name.replace(/^Claude\s+/,'');sel.appendChild(o)}
+  sel.value=S.model;
+  $('#modelCount').textContent=S.modelsLive?(S.models.length+' models available to this key.'):'Default list. Update it after adding the key.';
+}
+function renderSidebar(){
+  const nav=$('#chatList');nav.innerHTML='';
+  if(!S.chats.length) nav.innerHTML='<p class="none">No chats yet.</p>';
+  for(const c of S.chats){
+    const row=document.createElement('div');row.className='chat'+(c.id===S.cur?' on':'');
+    const b=document.createElement('button');b.type='button';b.className='open';
+    const t=document.createElement('span');t.className='t';t.textContent=c.title;b.appendChild(t);
+    if(c.mode&&c.mode!=='general'&&MODES[c.mode]){const g=document.createElement('span');g.className='tag';g.textContent=MODES[c.mode].short;b.appendChild(g)}
+    b.onclick=()=>openChat(c);
+    const d=document.createElement('button');d.type='button';d.className='del';d.setAttribute('aria-label','Delete chat: '+c.title);d.innerHTML=ICON.trash;
+    d.onclick=()=>{if(S.busy){toast('Wait for the reply or press stop.');return}
+      if(confirm('Delete this chat?')){dropFiles(chatFileIds(c));S.chats=S.chats.filter(x=>x!==c);if(S.cur===c.id)S.cur=null;persist();render()}};
+    row.append(b,d);nav.appendChild(row);
+  }
+  $('#exportBtn').disabled=!curChat();
+  $('#backupBtn').disabled=!S.chats.length;
+  $('#storeNote').textContent=S.remember?'Key and chats are saved on this device.':'Nothing is saved. Closing the page erases everything.';
+}
+function emptyState(){
+  const d=document.createElement('div');d.className='empty';
+  if(!S.key){
+    d.innerHTML='<h1>Start with your API key.</h1><p>Paste it once in Settings, then choose whether this device should remember it.</p><button type="button" class="btn primary">Open settings</button>';
+    d.querySelector('button').onclick=openSettings;return d;
+  }
+  d.innerHTML='<h1>What would you like to ask?</h1><p>Pick a mode for this chat. Medicine and Law use more expert instructions and cost more per message.</p><div class="modes"></div>';
+  const box=d.querySelector('.modes');
+  for(const k in MODES){
+    const M=MODES[k];const b=document.createElement('button');b.type='button';b.className='mode-card'+(k===S.mode?' on':'');
+    b.setAttribute('aria-pressed',k===S.mode);
+    const s=document.createElement('strong');s.textContent=M.label;const p=document.createElement('span');p.textContent=M.desc;
+    b.append(s,p);b.onclick=()=>setMode(k);box.appendChild(b);
+  }
+  return d;
+}
+function fillMeta(el,m,i){
+  const meta=el.querySelector('.meta');meta.innerHTML='';
+  const old=el.querySelector('.sources');if(old)old.remove();
+  if(m.streaming) return;
+  const add=(txt,cls)=>{const s=document.createElement('span');s.textContent=txt;if(cls)s.className=cls;meta.appendChild(s)};
+  if(m.content){const b=document.createElement('button');b.type='button';b.textContent='Copy';b.dataset.copymsg=i;meta.appendChild(b)}
+  if(m.model) add(shortName(m.model));
+  if(m.inTok!=null||m.outTok!=null) add(fmt(m.inTok)+' tokens in'+(m.cached?' ('+fmt(m.cached)+' cached)':'')+', '+fmt(m.outTok)+' out');
+  const tc=toolCounts(m);
+  if(tc.s||tc.f) add([tc.s?tc.s+(tc.s>1?' searches':' search'):'',tc.f?tc.f+(tc.f>1?' pages read':' page read'):''].filter(Boolean).join(', '));
+  if(m.stopped) add('Stopped');
+  if(m.stop==='max_tokens') add('Cut off at the length limit. Raise it in Settings.','warn');
+  if(m.stop==='refusal') add('Claude stopped this reply.','warn');
+  if(m.error) add(m.error,'err');
+  const src=sourcesOf(m);
+  if(src.length){
+    const det=document.createElement('details');det.className='sources';
+    const sum=document.createElement('summary');sum.textContent='Sources ('+src.length+')';det.appendChild(sum);
+    const ol=document.createElement('ol');
+    for(const [url,title] of src){const li=document.createElement('li');const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=title;li.appendChild(a);ol.appendChild(li)}
+    det.appendChild(ol);el.appendChild(det);
+  }
+}
+function msgNode(m,i){
+  const el=document.createElement('div');el.className='msg '+m.role;
+  if(m.role==='user'){
+    const b=document.createElement('div');b.className='bubble';
+    (m.att||[]).forEach(a=>{const s=document.createElement('span');s.className='att';
+      const n=document.createElement('span');n.className='n';n.textContent=a.name;
+      const k=document.createElement('span');k.className='k';k.textContent=kindLabel(a);
+      s.append(n,k);b.appendChild(s)});
+    if((m.att||[]).length&&m.content){const g=document.createElement('div');g.style.height='4px';b.appendChild(g)}
+    if(m.content) b.appendChild(document.createTextNode(m.content));
+    el.appendChild(b);return el;
+  }
+  const body=document.createElement('div');body.className='md';body.innerHTML=m.content?md(m.content):TYPING;
+  const st=document.createElement('div');st.className='status';st.hidden=!(m.streaming&&m.status);st.textContent=m.status||'';
+  const meta=document.createElement('div');meta.className='meta';
+  el.append(body,st,meta);fillMeta(el,m,i);return el;
+}
+function renderLog(){
+  const col=$('#col');col.innerHTML='';
+  const c=curChat();
+  if(!c||!c.messages.length){col.appendChild(emptyState());return}
+  c.messages.forEach((m,i)=>col.appendChild(msgNode(m,i)));
+  scrollBottom();
+}
+function nearBottom(){const l=$('#log');return l.scrollHeight-l.scrollTop-l.clientHeight<140}
+function scrollBottom(){const l=$('#log');l.scrollTop=l.scrollHeight}
+let raf=0;
+function scheduleUpdate(node,m){
+  if(raf) return;
+  raf=requestAnimationFrame(()=>{
+    raf=0;const near=nearBottom();
+    node.querySelector('.md').innerHTML=m.content?md(m.content):TYPING;
+    const st=node.querySelector('.status');st.textContent=m.status||'';st.hidden=!m.status;
+    if(near)scrollBottom();
+  });
+}
+function setBusy(b){
+  S.busy=b;const btn=$('#sendBtn');
+  btn.classList.toggle('stop',b);btn.innerHTML=b?ICON.stop:ICON.send;
+  btn.setAttribute('aria-label',b?'Stop':'Send');
+  $('#modelSel').disabled=b;$('#modeSel').disabled=b;$('#attachBtn').disabled=b;updateSend();
+}
+function updateSend(){$('#sendBtn').disabled=!S.busy&&(S.reading>0||(!$('#input').value.trim()&&!S.pending.length))}
+function autosize(){const t=$('#input');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,innerHeight*0.4)+'px';updateSend()}
+
+/* ---------- API ---------- */
+async function loadModels(key,silent){
+  key=key||S.key;
+  if(!key){if(!silent)toast('Add the API key first.');return}
+  try{
+    const r=await fetch(API+'/v1/models?limit=100',{headers:headers(key)});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok) throw new Error(apiError(r.status,j));
+    const list=((j&&j.data)||[]).map(m=>({id:m.id,name:m.display_name||m.id}));
+    if(!list.length) throw new Error('No models returned for this key.');
+    S.models=list;S.modelsLive=true;
+    if(!list.some(m=>m.id===S.model)) S.model=defaultModel(S.mode);
+    persist();renderSelects();
+    if(!silent) toast('Model list updated.');
+  }catch(e){if(!silent)toast(netError(e))}
+}
+async function streamOnce(body,a,onUpdate){
+  const offset=a.blocks.length;
+  const u={in:0,cr:0,cw:0,out:0};
+  const setU=x=>{if(!x)return;if(x.input_tokens!=null)u.in=x.input_tokens;if(x.cache_read_input_tokens!=null)u.cr=x.cache_read_input_tokens;
+    if(x.cache_creation_input_tokens!=null)u.cw=x.cache_creation_input_tokens;if(x.output_tokens!=null)u.out=x.output_tokens};
+  let stop=null;
+  try{
+    const r=await fetch(API+'/v1/messages',{method:'POST',headers:headers(),body:JSON.stringify(body),signal:S.ctrl.signal});
+    if(!r.ok){const j=await r.json().catch(()=>null);throw new Error(apiError(r.status,j))}
+    const reader=r.body.getReader(),dec=new TextDecoder();let buf='';
+    for(;;){
+      const {value,done}=await reader.read();if(done)break;
+      buf+=dec.decode(value,{stream:true}).replace(/\r\n/g,'\n');
+      let i;
+      while((i=buf.indexOf('\n\n'))>=0){
+        const block=buf.slice(0,i);buf=buf.slice(i+2);
+        const data=block.split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).replace(/^ /,'')).join('\n');
+        if(!data) continue;
+        let ev;try{ev=JSON.parse(data)}catch(e){continue}
+        if(ev.type==='message_start') setU(ev.message&&ev.message.usage);
+        else if(ev.type==='content_block_start'){
+          const b=JSON.parse(JSON.stringify(ev.content_block||{}));
+          if(b.type==='text'&&typeof b.text!=='string') b.text='';
+          if(b.type==='server_tool_use'){b._json='';a.status=b.name==='web_fetch'?'Reading a page…':'Searching…';onUpdate()}
+          a.blocks[offset+ev.index]=b;
+        }
+        else if(ev.type==='content_block_delta'){
+          const b=a.blocks[offset+ev.index],d=ev.delta||{};
+          if(!b) continue;
+          if(d.type==='text_delta'){b.text+=d.text;a.status='';a.content=blocksText(a.blocks);onUpdate()}
+          else if(d.type==='input_json_delta') b._json=(b._json||'')+(d.partial_json||'');
+          else if(d.type==='citations_delta'&&d.citation) (b.citations=b.citations||[]).push(d.citation);
+        }
+        else if(ev.type==='content_block_stop'){
+          const b=a.blocks[offset+ev.index];
+          if(b&&b.type==='server_tool_use'){
+            if(b._json){try{b.input=JSON.parse(b._json)}catch(e){}}
+            delete b._json;const inp=b.input||{};
+            a.status=b.name==='web_fetch'?('Reading '+host(inp.url)+'…'):('Searching: '+(inp.query||'')+'…');onUpdate();
+          }
+        }
+        else if(ev.type==='message_delta'){setU(ev.usage);if(ev.delta&&ev.delta.stop_reason)stop=ev.delta.stop_reason}
+        else if(ev.type==='error') throw new Error((ev.error&&ev.error.message)||'The reply was interrupted.');
+      }
+    }
+  }finally{
+    a.inTok=(a.inTok||0)+u.in+u.cr+u.cw;a.cached=(a.cached||0)+u.cr;a.outTok=(a.outTok||0)+u.out;
+    a.lastIn=u.in+u.cr+u.cw;
+  }
+  return stop;
+}
+async function send(){
+  const input=$('#input');const text=input.value.trim();
+  if((!text&&!S.pending.length)||S.busy||S.reading) return;
+  if(!S.key){openSettings();return}
+  hideNotice();setBusy(true);
+  const files=S.pending.slice();
+  let c=curChat();
+  if(!c){c={id:uid(),title:(text||files[0].name).replace(/\s+/g,' ').slice(0,48),mode:S.mode,messages:[]};S.cur=c.id}
+  for(const f of files) await storeFile(f);
+  S.pending=[];renderPending();
+  const um={role:'user',content:text};
+  if(files.length) um.att=files.map(f=>({id:f.id,name:f.name,kind:f.kind,pages:f.pages,tokens:f.tokens}));
+  c.messages.push(um);
+  const a={role:'assistant',content:'',blocks:[],model:S.model,streaming:true};
+  c.messages.push(a);c.model=S.model;c.updated=Date.now();
+  S.chats=[c].concat(S.chats.filter(x=>x!==c));
+  input.value='';autosize();
+  setBusy(true);renderSidebar();renderLog();
+  const nodes=$('#col').querySelectorAll('.msg.assistant');const node=nodes[nodes.length-1];
+  const sys=[{type:'text',text:systemText(c.mode||'general'),cache_control:{type:'ephemeral'}}];
+  const tools=toolsFor(c.mode||'general');
+  S.ctrl=new AbortController();
+  try{
+    const hist=await buildHistory(c);
+    if(JSON.stringify(hist).length>MAX_REQUEST) throw new Error('The attachments in this chat are too large to send together. Start a new chat and attach fewer or smaller files.');
+    for(let k=0;k<4;k++){
+      const body={model:a.model,max_tokens:S.maxTokens,stream:true,system:sys,
+        messages:k===0?hist:hist.concat([{role:'assistant',content:cleanBlocks(a.blocks)}])};
+      if(tools) body.tools=tools;
+      a.stop=await streamOnce(body,a,()=>scheduleUpdate(node,a));
+      if(a.stop!=='pause_turn') break;
+    }
+    a.complete=!!a.stop&&a.stop!=='pause_turn';
+  }catch(e){if(e.name==='AbortError')a.stopped=true;else a.error=netError(e)}
+  a.content=blocksText(a.blocks);
+  a.blocks=cleanBlocks(a.blocks);
+  delete a.streaming;delete a.status;S.ctrl=null;
+  if(!a.content){
+    c.messages.splice(-2,2);
+    if(!c.messages.length){S.chats=S.chats.filter(x=>x!==c);S.cur=null}
+    input.value=text;autosize();
+    if(files.length){S.pending=files;renderPending()}
+    if(a.error) notice(a.error+' Your message is back in the box.');
+  }else if(a.lastIn>LONG_CHAT&&!c.warned){
+    c.warned=true;
+    notice('This chat is long: each new message resends about '+fmt(a.lastIn)+' tokens. For a new topic, start a new chat to keep costs down.',true);
+  }
+  setBusy(false);persist();render();
+}
+
+/* ---------- chats, modes, backup ---------- */
+function openChat(c){
+  if(S.busy){toast('Wait for the reply or press stop.');return}
+  S.cur=c.id;S.mode=MODES[c.mode]?c.mode:'general';S.model=c.model||defaultModel(S.mode);
+  hideNotice();closeDrawer();persist();render();
+}
+function setMode(k){
+  if(S.busy) return;
+  const c=curChat();
+  S.mode=k;S.model=defaultModel(k);
+  if(c&&c.messages.length){S.cur=null;toast('New chat started in '+MODES[k].label+' mode.')}
+  persist();render();
+}
+function newChat(){if(S.busy){toast('Wait for the reply or press stop.');return}S.cur=null;hideNotice();closeDrawer();persist();render();$('#input').focus()}
+function exportChat(){
+  const c=curChat();if(!c)return;
+  const parts=c.messages.map(m=>{
+    let s=(m.role==='user'?'## You\n\n':'## Claude\n\n')+(m.att||[]).map(a=>'[Attached: '+a.name+']\n').join('')+m.content;
+    const src=m.role==='assistant'?sourcesOf(m):[];
+    if(src.length) s+='\n\nSources:\n'+src.map(([u,t],i)=>(i+1)+'. '+t+' '+u).join('\n');
+    return s;
+  });
+  download((c.title.replace(/[^\w\- ]+/g,'').trim().slice(0,40)||'chat')+'.md','# '+c.title+'\n\n'+parts.join('\n\n'));
+}
+async function backup(){
+  if(!S.chats.length){toast('No chats to back up.');return}
+  const files=[];
+  for(const c of S.chats) for(const id of chatFileIds(c)){const f=await getFile(id);if(f)files.push(f)}
+  const data={app:'claude-chat',version:3,exported:new Date().toISOString(),chats:S.chats,files};
+  download('claude-chats-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data),'application/json');
+}
+function restore(file){
+  if(S.busy){toast('Wait for the reply or press stop.');return}
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(rd.result);const list=Array.isArray(d)?d:d&&d.chats;
+      if(!Array.isArray(list)) throw new Error('bad');
+      let n=0;
+      if(Array.isArray(d.files)) for(const f of d.files) if(f&&f.id&&f.data) storeFile(f);
+      for(const c of list){
+        if(!c||!c.id||!Array.isArray(c.messages)) continue;
+        const ex=S.chats.find(x=>x.id===c.id);
+        if(ex){if((c.updated||0)>(ex.updated||0)){Object.assign(ex,c);n++}}
+        else{S.chats.push(c);n++}
+      }
+      S.chats.sort((x,y)=>(y.updated||0)-(x.updated||0));
+      persist();render();closeDrawer();
+      toast(n?('Restored '+n+' chat'+(n>1?'s':'')+'.'+(S.remember?'':' Turn on Remember in Settings to keep them.')):'Nothing new in this backup.');
+    }catch(e){toast('This file is not a chat backup.')}
+  };
+  rd.readAsText(file);
+}
+
+/* ---------- settings & wiring ---------- */
+function openSettings(){
+  $('#keyIn').value=S.key;$('#keyIn').type='password';$('#showKey').textContent='Show';
+  $('#maxIn').value=String(S.maxTokens);if(!$('#maxIn').value)$('#maxIn').value='8192';
+  $('#sysIn').value=S.system;$('#remIn').checked=S.remember;$('#webIn').checked=S.web;
+  renderSelects();
+  const d=$('#settings');if(!d.open)d.showModal();
+}
+function saveSettings(){
+  const k=$('#keyIn').value.trim();const changed=k!==S.key;
+  if(k&&!k.startsWith('sk-ant-')) toast('This does not look like an Anthropic key (they start with sk-ant-).');
+  S.key=k;S.maxTokens=parseInt($('#maxIn').value,10)||8192;S.system=$('#sysIn').value;
+  const wasRem=S.remember;S.remember=$('#remIn').checked;S.web=$('#webIn').checked;
+  if(S.remember&&!wasRem) FILES.forEach(f=>{DB.put(f).catch(()=>{})});
+  if(!S.remember&&wasRem) DB.clear().catch(()=>{});
+  if(changed){S.models=FALLBACK.slice();S.modelsLive=false}
+  persist();$('#settings').close();render();
+  if(S.key&&!S.modelsLive) loadModels(S.key,true);
+}
+function wipe(){
+  if(!confirm('Erase the key and all chats from this device?')) return;
+  if(S.ctrl) S.ctrl.abort();
+  store.del('cc.settings');store.del('cc.chats');FILES.clear();DB.clear().catch(()=>{});
+  Object.assign(S,{pending:[],key:'',remember:false,system:'',web:true,models:FALLBACK.slice(),modelsLive:false,chats:[],cur:null,mode:'general',model:'claude-haiku-5-5',maxTokens:8192});
+  $('#settings').close();hideNotice();renderPending();render();toast('Erased from this device.');
+}
+function closeDrawer(){$('#app').classList.remove('drawer')}
+function wire(){
+  $('#menuBtn').innerHTML=ICON.menu;$('#newBtn2').innerHTML=ICON.plus;$('#setBtn').innerHTML=ICON.gear;$('#sendBtn').innerHTML=ICON.send;
+  $('#menuBtn').onclick=()=>$('#app').classList.toggle('drawer');
+  $('#scrim').onclick=closeDrawer;
+  $('#newBtn').onclick=newChat;$('#newBtn2').onclick=newChat;
+  $('#exportBtn').onclick=exportChat;$('#backupBtn').onclick=backup;
+  $('#restoreBtn').onclick=()=>$('#restoreIn').click();
+  $('#restoreIn').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)restore(f);e.target.value=''};
+  $('#setBtn').onclick=openSettings;
+  $('#attachBtn').innerHTML=ICON.clip;
+  $('#attachBtn').onclick=()=>$('#fileIn').click();
+  $('#fileIn').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+  $('#input').addEventListener('paste',e=>{const fl=e.clipboardData&&e.clipboardData.files;if(fl&&fl.length){e.preventDefault();addFiles(fl)}});
+  let dragN=0;const app=$('#app');
+  app.addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){dragN++;app.classList.add('drop')}});
+  app.addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;app.classList.remove('drop')}});
+  app.addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+  app.addEventListener('drop',e=>{dragN=0;app.classList.remove('drop');if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();if(!S.busy)addFiles(e.dataTransfer.files)}});
+  $('#noticeX').onclick=hideNotice;
+  $('#modeSel').onchange=e=>setMode(e.target.value);
+  $('#modelSel').onchange=e=>{S.model=e.target.value;persist()};
+  const input=$('#input');
+  input.addEventListener('input',autosize);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&finePointer){e.preventDefault();send()}});
+  $('#sendBtn').onclick=()=>{if(S.busy){if(S.ctrl)S.ctrl.abort()}else send()};
+  $('#log').addEventListener('click',e=>{
+    const t=e.target.closest('[data-copy],[data-copymsg]');if(!t)return;
+    let text=null;
+    if(t.hasAttribute('data-copy')) text=t.parentElement.querySelector('code').textContent;
+    else{const c=curChat();const m=c&&c.messages[+t.dataset.copymsg];text=m?m.content:null}
+    if(text!=null) copy(text).then(()=>{const o=t.textContent;t.textContent='Copied';setTimeout(()=>{t.textContent=o},1200)});
+  });
+  $('#showKey').onclick=()=>{const k=$('#keyIn');const show=k.type==='password';k.type=show?'text':'password';$('#showKey').textContent=show?'Hide':'Show'};
+  $('#refreshModels').onclick=()=>loadModels($('#keyIn').value.trim()||S.key,false);
+  $('#saveBtn').onclick=saveSettings;
+  $('#cancelBtn').onclick=()=>$('#settings').close();
+  $('#wipeBtn').onclick=wipe;
+  $('#settings').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+}
+
+load();wire();render();setBusy(false);
+if(!S.key) openSettings(); else if(!S.modelsLive) loadModels(S.key,true);
+})();
+</script>
+</body>
+</html>
