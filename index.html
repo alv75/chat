@@ -170,6 +170,8 @@ textarea.full{resize:vertical;line-height:1.45}
 .keyrow input{flex:1;min-width:0}
 .row{display:flex;align-items:center;gap:10px}
 .hint{color:var(--muted);font-size:14px}
+.errlist{margin:8px 0 0;max-height:140px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.45;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--muted)}
+.errlist[hidden]{display:none}
 .check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 18px;cursor:pointer}
 .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
 .dlg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
@@ -227,7 +229,7 @@ textarea.full{resize:vertical;line-height:1.45}
       <div class="atts" id="atts"></div>
       <div class="composer">
         <button type="button" class="attach" id="attachBtn" aria-label="Attach files" title="Attach files"></button>
-        <input type="file" id="fileIn" multiple accept="image/*,application/pdf,.pdf,.txt,.md,.csv,.tsv,.json,.docx" hidden>
+        <input type="file" id="fileIn" multiple hidden>
         <textarea id="input" rows="1" placeholder="Message Claude" aria-label="Message"></textarea>
         <button type="button" class="send" id="sendBtn" aria-label="Send" disabled></button>
       </div>
@@ -263,6 +265,10 @@ textarea.full{resize:vertical;line-height:1.45}
     <label class="check"><input type="checkbox" id="remIn">
       <span><strong>Remember on this device</strong><br><span class="hint">Keeps the key and chats in this browser. Leave it off on a shared computer: everything is erased when the page is closed or reloaded.</span></span>
     </label>
+    <div class="field"><span class="lbl">Problems</span>
+      <div class="row"><span class="hint grow" id="errCount"></span><button type="button" class="btn ghost" id="copyErr">Copy</button><button type="button" class="btn ghost" id="clearErr">Clear</button></div>
+      <pre id="errList" class="errlist" hidden></pre>
+    </div>
     <div class="dlg-actions">
       <button type="button" class="btn danger" id="wipeBtn">Erase from this device</button>
       <span class="grow"></span>
@@ -656,7 +662,7 @@ const ICON={
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>'
 };
 const TYPING='<span class="typing" role="status" aria-label="Claude is writing"><i></i><i></i><i></i></span>';
-const LONG_CHAT=50000;
+const LONG_CHAT=50000, APP_VERSION='4';
 const MAX_FILE=20*1024*1024, MAX_TEXT=400000, MAX_REQUEST=28*1024*1024, BIG_ATT=20000;
 const MAMMOTH_URL='https://cdn.jsdelivr.net/npm/mammoth@1.12.3/mammoth.browser.min.js';
 const MAMMOTH_SRI='sha384-xqNXvcKbEqifokHcBnB0H32p+OQchhD/T/xJGWCMAW5fC0c0MBf9atO3weoPCT84';
@@ -668,7 +674,7 @@ const store={
   del(k){try{localStorage.removeItem(k)}catch(e){}}
 };
 const S={key:'',remember:false,mode:'general',model:'claude-haiku-5-5',maxTokens:8192,system:'',web:true,
-  models:FALLBACK.slice(),modelsLive:false,chats:[],cur:null,busy:false,ctrl:null,pending:[],reading:0};
+  models:FALLBACK.slice(),modelsLive:false,chats:[],cur:null,busy:false,ctrl:null,pending:[],reading:0,errors:[]};
 const finePointer=window.matchMedia&&matchMedia('(pointer:fine)').matches;
 
 /* ---------- storage ---------- */
@@ -679,6 +685,9 @@ function load(){
   S.web=st.web!==false;S.modelsLive=!!st.modelsLive;
   if(Array.isArray(st.models)&&st.models.length) S.models=st.models;
   S.chats=store.get('cc.chats')||[];
+  S.errors=store.get('cc.errors')||[];
+  let shrunk=false;S.chats.forEach(c=>(c.messages||[]).forEach(m=>{if(compact(m))shrunk=true}));
+  if(shrunk) store.set('cc.chats',S.chats);
   const last=S.chats.find(c=>c.id===st.lastChat);
   if(last){S.cur=last.id;S.mode=MODES[last.mode]?last.mode:'general';S.model=last.model||defaultModel(S.mode)}
   else{S.mode=MODES[st.mode]?st.mode:'general';S.model=st.model||defaultModel(S.mode)}
@@ -707,15 +716,57 @@ function defaultModel(mode){
 }
 function headers(key){return {'x-api-key':key||S.key,'anthropic-version':VERSION,'anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'}}
 function apiError(status,j){
-  const m=j&&j.error&&j.error.message;
+  const m=(j&&j.error&&j.error.message)||'';
   if(status===401) return 'The API key was rejected. Open Settings and check it.';
   if(status===404) return (m||'Model not found.')+' Pick another model at the top.';
   if(status===429) return 'Rate or spend limit reached. Wait a minute and try again.'+(m?' ('+m+')':'');
-  if(status===529||status===503) return 'Claude is overloaded right now. Try again in a moment.';
-  if(m&&/web search/i.test(m)) return m+' Switch off web lookups in Settings, or enable web search in the Claude Console.';
+  if(status===529||status===503||/overloaded/i.test(m)) return 'Claude is overloaded right now. Try again in a moment.';
+  if(status===413||/request.{0,20}too large/i.test(m)) return 'This chat is too large to send: its attachments add up to more than the API accepts. Start a new chat and attach only the file you need.';
+  if(/prompt is too long|too many (input )?tokens|context (window|length)/i.test(m)) return 'This chat is now longer than the model can read at once (messages plus attachments). Start a new chat. If you need a document, attach it there again and ask everything about it in that chat.';
+  if(/pdf/i.test(m)&&/page/i.test(m)) return 'The PDFs in this chat have more pages than Claude can read in one message. Start a new chat and attach a shorter PDF, or only the pages you need.';
+  if(/pdf|document/i.test(m)&&/process|read|pars|invalid|encrypt|password|corrupt/i.test(m)) return 'Claude could not open one of the documents in this chat. It may be password-protected or damaged. Open it, save or print it again as a new PDF, and attach that in a new chat.';
+  if(/image/i.test(m)&&/process|invalid|exceed|dimension|size/i.test(m)) return 'Claude could not read one of the images in this chat. Start a new chat and attach it again as a JPEG or PNG.';
+  if(/web search|web fetch/i.test(m)) return m+' Switch off web lookups in Settings, or enable web search in the Claude Console.';
+  if(status>=500) return 'Claude had a server problem. Try again in a moment.';
   return m||('Request failed (error '+status+').');
 }
+function httpError(status,j){
+  const e=new Error(apiError(status,j));e.status=status;
+  e.raw=(j&&j.error&&((j.error.type?j.error.type+': ':'')+(j.error.message||'')))||'';
+  e.transient=[500,502,503,504,529].includes(status)||/overloaded/i.test(e.raw);
+  return e;
+}
 function netError(e){return (e instanceof TypeError)?'No connection to the API. Check the internet connection.':(e.message||'Something went wrong.')}
+function wait(ms,sig){
+  return new Promise((res,rej)=>{
+    const t=setTimeout(res,ms);
+    if(sig) sig.addEventListener('abort',()=>{clearTimeout(t);rej(new DOMException('Aborted','AbortError'))},{once:true});
+  });
+}
+/* ---------- problems log (no message text, no key) ---------- */
+function logError(where,e,extra){
+  const en={t:new Date().toISOString(),v:APP_VERSION,where,msg:(e&&(e.raw||e.message))||String(e)};
+  if(e&&e.status) en.status=e.status; else if(e instanceof TypeError) en.status='network';
+  Object.assign(en,extra||{});
+  S.errors.unshift(en);S.errors.length=Math.min(S.errors.length,30);
+  if(S.remember) store.set('cc.errors',S.errors);
+  renderErrors();
+}
+function chatSummary(c){
+  const att=[];
+  c.messages.forEach(m=>(m.att||[]).forEach(a=>att.push(a.kind+(a.pages?' '+a.pages+'p':'')+(a.tokens?' ~'+a.tokens+'t':''))));
+  return {mode:c.mode||'general',turns:c.messages.length,att:att.join(', ')||'none'};
+}
+function errorsText(){
+  return S.errors.map(x=>Object.keys(x).map(k=>k+': '+x[k]).join('\n')).join('\n\n');
+}
+function renderErrors(){
+  const n=S.errors.length;const c=$('#errCount');if(!c) return;
+  c.textContent=n?(n+' problem'+(n>1?'s':'')+' recorded on this device. Copy them and send them to Andrea.'):'No problems recorded.';
+  $('#copyErr').disabled=!n;$('#clearErr').disabled=!n;
+  const l=$('#errList');l.hidden=!n;
+  l.textContent=S.errors.slice(0,5).map(x=>x.t.slice(0,16).replace('T',' ')+'  '+x.where+(x.status?' ('+x.status+')':'')+': '+x.msg).join('\n');
+}
 let toastT=0;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000)}
 function notice(msg,info){$('#noticeText').textContent=msg;$('#notice').classList.toggle('info',!!info);$('#notice').hidden=false}
@@ -772,7 +823,38 @@ function readAs(file,how){
 }
 function countPdfPages(buf){
   const s=new TextDecoder('latin1').decode(buf);
+  /* Prefer the page tree's /Count (exact); fall back to counting page objects. */
+  let max=0;const re=/\/Type\s*\/Pages(?![a-zA-Z])/g;let mm;
+  while((mm=re.exec(s))){
+    const w=s.slice(Math.max(0,mm.index-400),mm.index+400);
+    const cs=w.match(/\/Count\s+(\d+)/g)||[];
+    cs.forEach(x=>{const n=parseInt(x.replace(/\D+/,''),10);if(n>max&&n<100000)max=n});
+  }
+  if(max) return max;
   const m=s.match(/\/Type\s*\/Page(?![a-zA-Z])/g);return m?m.length:0;
+}
+function b64(u){let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+const IMG_EXT=['jpg','jpeg','png','gif','webp','heic','heif','avif','bmp'];
+const OFFICE_MSG={xlsx:'Excel files are not supported yet.',xls:'Excel files are not supported yet.',pptx:'PowerPoint files are not supported.',
+  odt:'OpenDocument files are not supported.',ods:'OpenDocument files are not supported.',pages:'Apple Pages files are not supported.',
+  numbers:'Apple Numbers files are not supported.',key:'Apple Keynote files are not supported.',zip:'Zip archives are not supported.'};
+/* What the file really is, from its first bytes (names and types from phones and downloads are often wrong or missing). */
+async function sniff(file){
+  const blob=file.slice(0,2048);
+  const buf=blob.arrayBuffer?await blob.arrayBuffer():await readAs(blob,'readAsArrayBuffer');
+  const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+  if(s.slice(0,1024).includes('%PDF-')) return 'pdf';
+  if(b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF) return 'image';
+  if(s.startsWith('\x89PNG')||s.startsWith('GIF8')||s.startsWith('BM')) return 'image';
+  if(s.startsWith('RIFF')&&s.slice(8,12)==='WEBP') return 'image';
+  if(s.slice(4,8)==='ftyp'){const br=s.slice(8,12);if(/^(heic|heix|hevc|hevx|heim|heis|mif1|msf1|avif)$/.test(br))return br==='avif'?'image':'heic'}
+  if(s.startsWith('PK\x03\x04')) return 'zip';
+  if(b[0]===0xD0&&b[1]===0xCF&&b[2]===0x11&&b[3]===0xE0) return 'ole';
+  if(s.startsWith('{\\rtf')) return 'rtf';
+  if(/^\s*<(!doctype html|html)/i.test(s)) return 'html';
+  /* plain text: no NUL bytes and mostly printable */
+  if(b.length&&!b.includes(0)){let bad=0;for(const x of b)if(x<9||(x>13&&x<32))bad++;if(bad/b.length<0.02)return 'text'}
+  return null;
 }
 let mammothP=null;
 function loadMammoth(){
@@ -785,16 +867,20 @@ function loadMammoth(){
   });
   return mammothP;
 }
-async function processImage(file,name){
+async function processImage(file,name,heic){
   const url=URL.createObjectURL(file);
+  const fail=heic?name+': this browser cannot open HEIC photos. Send it as a JPEG, or take a screenshot of it and attach that. (iPhone: Settings > Camera > Formats > Most Compatible saves new photos as JPEG.)'
+    :name+': this image could not be read. Try a JPEG or PNG.';
   try{
-    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(name+': this image could not be read. Try a JPEG or PNG.'));i.src=url});
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(fail));i.src=url});
+    if(!img.naturalWidth||!img.naturalHeight) throw new Error(fail);
     let w=img.naturalWidth,h=img.naturalHeight;
     const sc=Math.min(1,1568/Math.max(w,h),Math.sqrt(1150000/(w*h)));
     w=Math.max(1,Math.round(w*sc));h=Math.max(1,Math.round(h*sc));
     const cv=document.createElement('canvas');cv.width=w;cv.height=h;
     const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(img,0,0,w,h);
     const data=cv.toDataURL('image/jpeg',0.85).split(',')[1];
+    if(!data||data.length<100) throw new Error(name+': this device ran out of memory converting the image. Try a smaller photo or a screenshot of it.');
     return {id:uid(),name,kind:'image',media:'image/jpeg',data,tokens:Math.ceil(w*h/750)};
   }finally{URL.revokeObjectURL(url)}
 }
@@ -804,21 +890,30 @@ function textRecord(name,text){
   return {id:uid(),name,kind:'text',media:'text/plain',data:text,tokens:Math.ceil(text.length/4)};
 }
 async function processFile(file){
-  const name=file.name||'file';const ext=(name.split('.').pop()||'').toLowerCase();const type=file.type||'';
-  if(file.size>MAX_FILE) throw new Error(name+' is larger than 20 MB.');
-  if(type.startsWith('image/')||['jpg','jpeg','png','gif','webp','heic','heif'].includes(ext)) return processImage(file,name);
-  if(type==='application/pdf'||ext==='pdf'){
+  const name=file.name||'file';const ext=(name.includes('.')?name.split('.').pop():'').toLowerCase();const type=(file.type||'').toLowerCase();
+  if(!file.size) throw new Error(name+' is empty (0 bytes). If it is stored in iCloud, Google Drive or OneDrive, open it once so it downloads to the device, then attach it again.');
+  if(file.size>MAX_FILE) throw new Error(name+' is larger than 20 MB. Attach a smaller file, or only the pages you need.');
+  let kind=null;try{kind=await sniff(file)}catch(e){}
+  const unsupported=name+': this file type is not supported. Save it as PDF and attach it again.';
+  if(kind==='pdf'){
     const buf=await readAs(file,'readAsArrayBuffer');const pages=countPdfPages(buf);
-    const data=(await readAs(file,'readAsDataURL')).split(',')[1];
-    return {id:uid(),name,kind:'pdf',media:'application/pdf',data,pages,tokens:pages?pages*2000:null};
+    return {id:uid(),name,kind:'pdf',media:'application/pdf',data:b64(new Uint8Array(buf)),pages,tokens:pages?pages*2000:null};
   }
-  if(ext==='docx'){
+  if(ext==='pdf'||type==='application/pdf') throw new Error(name+' is named as a PDF but is not a real PDF (often a download that did not finish, or a web page saved under that name). Download or export it again.');
+  if(kind==='image'||kind==='heic') return processImage(file,name,kind==='heic');
+  if(kind==='ole') throw new Error(name+' is in the old Word or Excel format (.doc or .xls). Open it and save it as .docx or PDF, then attach that.');
+  if(kind==='rtf') throw new Error(name+' is a rich-text (.rtf) file. Open it and save it as .docx or PDF, then attach that.');
+  if(kind==='zip'){
+    if(ext&&ext!=='docx'&&ext!=='docm') throw new Error(name+': '+(OFFICE_MSG[ext]||'this file type is not supported.')+' Save it as PDF and attach it again.');
     const lib=await loadMammoth();const buf=await readAs(file,'readAsArrayBuffer');
-    const r=await lib.extractRawText({arrayBuffer:buf});
-    const rec=textRecord(name,r.value||'');rec.kind='word';return rec;
+    let r;try{r=await lib.extractRawText({arrayBuffer:buf})}
+    catch(e){throw new Error(ext?name+': this Word file could not be read (it may be damaged or password-protected). Save it as PDF and attach it again.':unsupported)}
+    if(!(r.value||'').trim()) throw new Error(name+': no text found in this Word file (it may contain only pictures or scans). Save it as PDF and attach it again.');
+    const rec=textRecord(name,r.value);rec.kind='word';return rec;
   }
-  if(type.startsWith('text/')||TEXT_EXT.includes(ext)) return textRecord(name,await readAs(file,'readAsText'));
-  throw new Error(name+': this file type is not supported. Save it as PDF and attach it again.');
+  if(IMG_EXT.includes(ext)||type.startsWith('image/')) return processImage(file,name,ext==='heic'||ext==='heif'||/hei[cf]/.test(type));
+  if(kind==='text'||kind==='html'||type.startsWith('text/')||TEXT_EXT.includes(ext)) return textRecord(name,await readAs(file,'readAsText'));
+  throw new Error(unsupported);
 }
 function kindLabel(a){
   if(a.kind==='image') return 'Image';
@@ -831,11 +926,20 @@ async function addFiles(list){
   const files=[...list];if(!files.length) return;
   if(!S.key){openSettings();return}
   S.reading+=files.length;renderPending();
+  const errs=[],warns=[];
   for(const f of files){
-    try{S.pending.push(await processFile(f))}
-    catch(e){notice(e.message||('Could not read '+f.name+'.'))}
+    try{
+      const rec=await processFile(f);S.pending.push(rec);
+      if(rec.kind==='pdf'&&rec.pages>100) warns.push(rec.name+' has '+rec.pages+' pages. Most models read at most about 100 PDF pages per message, so this may fail. If it does, attach only the pages you need.');
+    }
+    catch(e){
+      const msg=e.message||('Could not read '+f.name+'.');errs.push(msg);
+      logError('attach',e,{file:(f.name||'?').slice(-60),type:f.type||'(none)',size:f.size});
+    }
     finally{S.reading--;renderPending()}
   }
+  if(errs.length){notice(errs.join(' ')+(errs.length&&S.pending.length?' The other files are attached.':''));$('#input').focus();return}
+  if(warns.length){notice(warns.join(' '),true);$('#input').focus();return}
   const total=S.pending.reduce((n,a)=>n+(a.tokens||0),0);
   if(total>BIG_ATT) notice('These files add about '+fmt(total)+' tokens. They stay in this chat, so every follow-up message resends them (at the cheaper cached price while you keep chatting). Ask everything about them here, then start a new chat for other topics.',true);
   $('#input').focus();
@@ -920,18 +1024,33 @@ function blocksText(bl){
   return s.trim();
 }
 function cleanBlocks(bl){
-  return bl.filter(b=>b&&!(b.type==='text'&&!b.text)).map(b=>{const c=Object.assign({},b);delete c._json;return c});
+  return bl.filter(b=>b&&!(b.type==='text'&&!(b.text||'').trim())).map(b=>{const c=Object.assign({},b);delete c._json;return c});
 }
+/* Blocks for continuing the same reply after pause_turn: no trailing whitespace on the last text block. */
+function contBlocks(bl){
+  const out=cleanBlocks(bl);const l=out[out.length-1];
+  if(l&&l.type==='text') l.text=l.text.replace(/\s+$/,'');
+  return out;
+}
+/* Earlier replies go back to the API as plain text only. Raw search/fetch blocks and citations
+   were the cause of follow-up errors, and resending fetched pages cost tokens on every turn. */
 function replay(m){
-  const txt=[{type:'text',text:m.content||'(no reply)'}];
-  if(!Array.isArray(m.blocks)||!m.complete) return txt;
-  const uses=new Set(),res=new Set();
-  for(const b of m.blocks){if(!b)continue;if(b.type==='server_tool_use')uses.add(b.id);else if(b.tool_use_id)res.add(b.tool_use_id)}
-  for(const id of uses) if(!res.has(id)) return txt;
-  const out=cleanBlocks(m.blocks);
-  return out.length?out:txt;
+  let t=(m.content||'').trim()||'(no reply)';
+  if(m.error||m.stopped) t+='\n\n(App note: this reply was cut off before it finished.)';
+  const src=sourcesOf(m);
+  if(src.length) t+='\n\n(App note: sources consulted for this reply: '+src.map(([u,ti])=>ti+' <'+u+'>').join('; ')+')';
+  return [{type:'text',text:t}];
+}
+/* After a reply is finished keep only what the app shows: text, source list, lookup counts. */
+function compact(m){
+  if(!m||m.role!=='assistant'||!Array.isArray(m.blocks)) return false;
+  const src=sourcesOf(m),tc=toolCounts(m);
+  if(src.length) m.src=src;
+  if(tc.s||tc.f) m.tc=tc;
+  delete m.blocks;delete m.complete;return true;
 }
 function sourcesOf(m){
+  if(Array.isArray(m.src)) return m.src;
   const map=new Map();
   (m.blocks||[]).forEach(b=>{
     if(!b) return;
@@ -942,6 +1061,7 @@ function sourcesOf(m){
   return [...map];
 }
 function toolCounts(m){
+  if(m.tc) return m.tc;
   let s=0,f=0;
   (m.blocks||[]).forEach(b=>{if(b&&b.type==='server_tool_use'){if(b.name==='web_search')s++;else if(b.name==='web_fetch')f++}});
   return {s,f};
@@ -971,6 +1091,10 @@ async function buildHistory(c){
     if(m.content) content.push({type:'text',text:m.content});
     if(!content.length) content.push({type:'text',text:'(empty message)'});
     msgs.push({role:'user',content});
+  }
+  /* Roles must alternate: merge any back-to-back turns left by older versions. */
+  for(let i=msgs.length-1;i>0;i--){
+    if(msgs[i].role===msgs[i-1].role){msgs[i-1].content=msgs[i-1].content.concat(msgs[i].content);msgs.splice(i,1)}
   }
   let marked=0;
   for(let i=msgs.length-1;i>=0&&marked<2;i--){
@@ -1120,7 +1244,7 @@ async function streamOnce(body,a,onUpdate){
   let stop=null;
   try{
     const r=await fetch(API+'/v1/messages',{method:'POST',headers:headers(),body:JSON.stringify(body),signal:S.ctrl.signal});
-    if(!r.ok){const j=await r.json().catch(()=>null);throw new Error(apiError(r.status,j))}
+    if(!r.ok){const j=await r.json().catch(()=>null);throw httpError(r.status,j)}
     const reader=r.body.getReader(),dec=new TextDecoder();let buf='';
     for(;;){
       const {value,done}=await reader.read();if(done)break;
@@ -1154,7 +1278,10 @@ async function streamOnce(body,a,onUpdate){
           }
         }
         else if(ev.type==='message_delta'){setU(ev.usage);if(ev.delta&&ev.delta.stop_reason)stop=ev.delta.stop_reason}
-        else if(ev.type==='error') throw new Error((ev.error&&ev.error.message)||'The reply was interrupted.');
+        else if(ev.type==='error'){
+          const er=ev.error||{};const e=new Error(apiError(er.type==='overloaded_error'?529:0,{error:er})||'The reply was interrupted.');
+          e.raw=(er.type?er.type+': ':'')+(er.message||'stream error');e.transient=/overloaded|api_error/i.test(e.raw);throw e;
+        }
       }
     }
   }finally{
@@ -1185,27 +1312,44 @@ async function send(){
   const sys=[{type:'text',text:systemText(c.mode||'general'),cache_control:{type:'ephemeral'}}];
   const tools=toolsFor(c.mode||'general');
   S.ctrl=new AbortController();
+  let reqSize=0;
   try{
     const hist=await buildHistory(c);
-    if(JSON.stringify(hist).length>MAX_REQUEST) throw new Error('The attachments in this chat are too large to send together. Start a new chat and attach fewer or smaller files.');
+    reqSize=JSON.stringify(hist).length;
+    if(reqSize>MAX_REQUEST){const e=new Error('The attachments in this chat are too large to send together. Start a new chat and attach fewer or smaller files.');e.raw='local check: request '+reqSize+' bytes';throw e}
     for(let k=0;k<4;k++){
       const body={model:a.model,max_tokens:S.maxTokens,stream:true,system:sys,
-        messages:k===0?hist:hist.concat([{role:'assistant',content:cleanBlocks(a.blocks)}])};
+        messages:k===0?hist:hist.concat([{role:'assistant',content:contBlocks(a.blocks)}])};
       if(tools) body.tools=tools;
-      a.stop=await streamOnce(body,a,()=>scheduleUpdate(node,a));
+      for(let tries=0;;tries++){
+        const before=a.blocks.length;
+        try{a.stop=await streamOnce(body,a,()=>scheduleUpdate(node,a));break}
+        catch(e){
+          if(e.name==='AbortError') throw e;
+          const transient=e.transient||e instanceof TypeError;
+          if(transient&&tries<1&&!a.content&&a.blocks.length===before){
+            logError('send (retried)',e,Object.assign({model:a.model,bytes:reqSize},chatSummary(c)));
+            a.status='Connection problem, trying again…';scheduleUpdate(node,a);
+            await wait(2500,S.ctrl.signal);continue;
+          }
+          throw e;
+        }
+      }
       if(a.stop!=='pause_turn') break;
     }
-    a.complete=!!a.stop&&a.stop!=='pause_turn';
-  }catch(e){if(e.name==='AbortError')a.stopped=true;else a.error=netError(e)}
+  }catch(e){
+    if(e.name==='AbortError') a.stopped=true;
+    else{a.error=netError(e);logError('send',e,Object.assign({model:a.model,bytes:reqSize},chatSummary(c)))}
+  }
   a.content=blocksText(a.blocks);
-  a.blocks=cleanBlocks(a.blocks);
+  compact(a);
   delete a.streaming;delete a.status;S.ctrl=null;
   if(!a.content){
     c.messages.splice(-2,2);
     if(!c.messages.length){S.chats=S.chats.filter(x=>x!==c);S.cur=null}
     input.value=text;autosize();
     if(files.length){S.pending=files;renderPending()}
-    if(a.error) notice(a.error+' Your message is back in the box.');
+    if(a.error) notice(a.error+' Your message is back in the box. (Details are saved in Settings, under Problems.)');
   }else if(a.lastIn>LONG_CHAT&&!c.warned){
     c.warned=true;
     notice('This chat is long: each new message resends about '+fmt(a.lastIn)+' tokens. For a new topic, start a new chat to keep costs down.',true);
@@ -1272,7 +1416,7 @@ function openSettings(){
   $('#keyIn').value=S.key;$('#keyIn').type='password';$('#showKey').textContent='Show';
   $('#maxIn').value=String(S.maxTokens);if(!$('#maxIn').value)$('#maxIn').value='8192';
   $('#sysIn').value=S.system;$('#remIn').checked=S.remember;$('#webIn').checked=S.web;
-  renderSelects();
+  renderSelects();renderErrors();
   const d=$('#settings');if(!d.open)d.showModal();
 }
 function saveSettings(){
@@ -1280,8 +1424,8 @@ function saveSettings(){
   if(k&&!k.startsWith('sk-ant-')) toast('This does not look like an Anthropic key (they start with sk-ant-).');
   S.key=k;S.maxTokens=parseInt($('#maxIn').value,10)||8192;S.system=$('#sysIn').value;
   const wasRem=S.remember;S.remember=$('#remIn').checked;S.web=$('#webIn').checked;
-  if(S.remember&&!wasRem) FILES.forEach(f=>{DB.put(f).catch(()=>{})});
-  if(!S.remember&&wasRem) DB.clear().catch(()=>{});
+  if(S.remember&&!wasRem){FILES.forEach(f=>{DB.put(f).catch(()=>{})});store.set('cc.errors',S.errors)}
+  if(!S.remember&&wasRem){DB.clear().catch(()=>{});store.del('cc.errors')}
   if(changed){S.models=FALLBACK.slice();S.modelsLive=false}
   persist();$('#settings').close();render();
   if(S.key&&!S.modelsLive) loadModels(S.key,true);
@@ -1289,7 +1433,7 @@ function saveSettings(){
 function wipe(){
   if(!confirm('Erase the key and all chats from this device?')) return;
   if(S.ctrl) S.ctrl.abort();
-  store.del('cc.settings');store.del('cc.chats');FILES.clear();DB.clear().catch(()=>{});
+  store.del('cc.settings');store.del('cc.chats');store.del('cc.errors');S.errors=[];FILES.clear();DB.clear().catch(()=>{});
   Object.assign(S,{pending:[],key:'',remember:false,system:'',web:true,models:FALLBACK.slice(),modelsLive:false,chats:[],cur:null,mode:'general',model:'claude-haiku-5-5',maxTokens:8192});
   $('#settings').close();hideNotice();renderPending();render();toast('Erased from this device.');
 }
@@ -1331,6 +1475,8 @@ function wire(){
   $('#saveBtn').onclick=saveSettings;
   $('#cancelBtn').onclick=()=>$('#settings').close();
   $('#wipeBtn').onclick=wipe;
+  $('#copyErr').onclick=()=>copy('Claude chat v'+APP_VERSION+' problems\n'+navigator.userAgent+'\n\n'+errorsText()).then(()=>toast('Problems copied. Paste them in a message to Andrea.'));
+  $('#clearErr').onclick=()=>{S.errors=[];store.del('cc.errors');renderErrors()};
   $('#settings').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 }
